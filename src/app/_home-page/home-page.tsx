@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
+import { services } from "@/data/services"
 
 import { Hero } from "./hero"
 import { AboutPreview } from "./about-preview"
@@ -22,7 +23,9 @@ export default function HomePage() {
         <SectionDivider />
         <FeaturedProjects />
         <SectionDivider />
-        <ContactPreview />
+        <ContactPreview
+          serviceTopics={services.map(({ slug, title }) => ({ slug, title }))}
+        />
       </main>
 
       <Footer />

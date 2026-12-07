@@ -7,6 +7,7 @@ export async function POST(request: Request) {
 
     const name = String(body.name || "").trim()
     const email = String(body.email || "").trim()
+    const topic = String(body.topic || "").trim()
     const message = String(body.message || "").trim()
     const website = String(body.website || "").trim()
 
@@ -14,7 +15,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true })
     }
 
-    const errors = validateContact({ name, email, message })
+    const errors = validateContact({ name, email, topic, message })
     const [firstError] = Object.values(errors)
     if (firstError) {
       return NextResponse.json(
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
         secret: webhookSecret,
         name,
         email,
-        message,
+        message: topic ? `Inquiry topic: ${topic}\n\n${message}` : message,
       }),
     })
 

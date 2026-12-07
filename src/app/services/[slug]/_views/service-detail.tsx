@@ -18,6 +18,7 @@ type ServiceDetailProps = { service: Service }
 
 export function ServiceDetail({ service }: ServiceDetailProps) {
   const Icon = service.icon
+  const contactHref = `/?service=${encodeURIComponent(service.slug)}#contact`
 
   const longestCapability = service.capabilities.reduce(
     (longest, capability) =>
@@ -31,7 +32,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
 
   return (
     <>
-      <Navbar />
+      <Navbar contactHref={contactHref} />
 
       <main className="bg-background">
         {/* Hero */}
@@ -350,7 +351,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                 </div>
 
                 <ContactCtaLink
-                  href="/#contact"
+                  href={contactHref}
                   ctaLocation="service_page"
                   className="group mx-auto inline-flex h-11 w-fit shrink-0 items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:mx-0"
                 >

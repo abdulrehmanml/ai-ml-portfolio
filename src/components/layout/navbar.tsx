@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
+import { scrollToSection } from "@/lib/scroll-to-section"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
 import { sendGAEvent } from "@next/third-parties/google"
@@ -70,10 +71,7 @@ export function Navbar() {
       setActiveNav("Home")
       setMenuOpen(false)
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      })
+      window.scrollTo({ top: 0 })
 
       return
     }
@@ -85,17 +83,8 @@ export function Navbar() {
     event.preventDefault()
 
     const sectionId = href.slice(2)
-    const section = document.getElementById(sectionId)
-
-    if (section) {
-      setActiveNav(sectionToNav[sectionId] ?? "Home")
-
-      section.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      })
-    }
-
+    setActiveNav(sectionToNav[sectionId] ?? "Home")
+    scrollToSection(sectionId)
     setMenuOpen(false)
   }
 
@@ -149,10 +138,19 @@ export function Navbar() {
   }, [pathname])
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : ""
+    if (!menuOpen) return
+
+    const desktopNav = window.matchMedia("(min-width: 48rem)")
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false)
+    }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    desktopNav.addEventListener("change", closeOnDesktop)
 
     return () => {
-      document.body.style.overflow = ""
+      desktopNav.removeEventListener("change", closeOnDesktop)
+      document.body.style.overflow = previousOverflow
     }
   }, [menuOpen])
 
@@ -266,7 +264,7 @@ export function Navbar() {
         ref={menuRef}
         id="mobile-navigation"
         className={cn(
-          "absolute right-5 top-full z-50 mt-2 w-72 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-xl border border-border bg-background/95 shadow-lg backdrop-blur-xl md:right-8 md:hidden",
+          "absolute right-5 top-full z-50 mt-2 max-h-[calc(100dvh-100%-1rem-env(safe-area-inset-bottom))] w-72 max-w-[calc(100vw-2.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-background/95 shadow-lg backdrop-blur-xl md:right-8 md:hidden",
           menuOpen ? "block" : "hidden",
         )}
       >

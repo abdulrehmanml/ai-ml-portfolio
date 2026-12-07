@@ -1,11 +1,18 @@
 "use client"
 
 import Link from "next/link"
-import type { FormEvent } from "react"
-import { useEffect, useState } from "react"
+import { useState, type FormEvent } from "react"
 import { ArrowUpRight, Mail, Send } from "lucide-react"
 import { SiGithub } from "@icons-pack/react-simple-icons"
 import { cn } from "@/lib/utils"
+import {
+  contactFieldError,
+  contactFields,
+  contactLimits,
+  validateContact,
+  type ContactErrors,
+  type ContactField,
+} from "@/lib/contact-validation"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
 import { FadeIn } from "@/components/animations/fade-in"
@@ -25,11 +32,13 @@ function LinkedinIcon({ className }: { className?: string }) {
   )
 }
 
+const contactEmailHref = "mailto:hello.arehmanmughal@gmail.com"
+
 const contactLinks = [
   {
     label: "Email",
     value: "Email",
-    href: "mailto:hello.arehmanmughal@gmail.com",
+    href: contactEmailHref,
     icon: Mail,
     iconClassName: "text-foreground",
   },
@@ -49,22 +58,43 @@ const contactLinks = [
   },
 ]
 
+function FieldError({
+  field,
+  errors,
+}: {
+  field: ContactField
+  errors: ContactErrors
+}) {
+  if (!errors[field]) return null
+  return (
+    <p id={`${field}-error`} className="text-sm text-destructive" role="alert">
+      {errors[field]}
+    </p>
+  )
+}
+
 export function ContactPreview() {
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [status, setStatus] = useState<{
-    type: "success" | "error"
-    message: string
-  } | null>(null)
+  const [status, setStatus] = useState<"success" | "delivery-error" | null>(null)
+  const [errors, setErrors] = useState<ContactErrors>({})
 
-  useEffect(() => {
-    if (!status) return
+  const handleEdit = (field: ContactField, value: string) => {
+    if (status === "success") setStatus(null)
+    if (errors[field] || value.trim().length > contactLimits[field]) {
+      const error = contactFieldError(field, value)
+      setErrors((current) => ({ ...current, [field]: error }))
+    }
+  }
 
-    const timer = setTimeout(() => {
-      setStatus(null)
-    }, 5000)
+  const showErrors = (form: HTMLFormElement, nextErrors: ContactErrors) => {
+    setErrors(nextErrors)
+    const firstField = contactFields.find((field) => nextErrors[field])
+    if (!firstField) return false
 
-    return () => clearTimeout(timer)
-  }, [status])
+    const input = form.elements.namedItem(firstField)
+    if (input instanceof HTMLElement) input.focus()
+    return true
+  }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -73,9 +103,15 @@ export function ContactPreview() {
 
     const form = event.currentTarget
     const formData = new FormData(form)
+    const values = {
+      name: String(formData.get("name") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      message: String(formData.get("message") ?? ""),
+    }
 
-    setIsSubmitting(true)
     setStatus(null)
+    if (showErrors(form, validateContact(values))) return
+    setIsSubmitting(true)
 
     try {
       const response = await fetch("/api/contact", {
@@ -84,17 +120,23 @@ export function ContactPreview() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          message: formData.get("message"),
+          ...values,
           website: formData.get("website"),
         }),
       })
 
       const result = await response.json()
 
+      if (
+        response.status === 400 &&
+        result.errors &&
+        showErrors(form, result.errors)
+      ) {
+        return
+      }
       if (!response.ok || !result.ok) {
-        throw new Error(result.error || "Unable to send message.")
+        setStatus("delivery-error")
+        return
       }
 
       sendGAEvent("event", "contact_form_submit", {
@@ -103,18 +145,9 @@ export function ContactPreview() {
 
       form.reset()
 
-      setStatus({
-        type: "success",
-        message: "Message sent successfully.",
-      })
-    } catch (error) {
-      setStatus({
-        type: "error",
-        message:
-          error instanceof Error
-            ? error.message
-            : "Unable to send your message.",
-      })
+      setStatus("success")
+    } catch {
+      setStatus("delivery-error")
     } finally {
       setIsSubmitting(false)
     }
@@ -186,6 +219,7 @@ export function ContactPreview() {
               <form
                 className="mx-auto w-full min-w-0 max-w-md rounded-xl border border-border/70 bg-card/40 p-4 min-[390px]:p-5 min-[560px]:p-6 lg:mx-0 xl:max-w-xl 2xl:max-w-2xl"
                 onSubmit={handleSubmit}
+                noValidate
               >
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="website">Website</label>
@@ -199,8 +233,8 @@ export function ContactPreview() {
                 </div>
               
                 <div className="grid gap-5">
-                  <div className="grid gap-2 sm:grid-cols-2 sm:gap-4">
-                    <div className="grid w-65 max-w-full min-w-0 gap-2">
+                  <div className="grid items-start gap-2 sm:grid-cols-2 sm:gap-4">
+                    <div className="grid w-full min-w-0 gap-2">
                       <label
                         htmlFor="name"
                         className="text-sm font-medium text-foreground"
@@ -214,11 +248,16 @@ export function ContactPreview() {
                         type="text"
                         placeholder="Your name"
                         required
+                        readOnly={isSubmitting}
+                        onChange={(event) => handleEdit("name", event.currentTarget.value)}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "name-error" : undefined}
                         className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/60 focus:ring-2 focus:ring-primary/10"
                       />
+                      <FieldError field="name" errors={errors} />
                     </div>
               
-                    <div className="grid w-65 max-w-full min-w-0 gap-2">
+                    <div className="grid w-full min-w-0 gap-2">
                       <label
                         htmlFor="email"
                         className="text-sm font-medium text-foreground"
@@ -232,8 +271,13 @@ export function ContactPreview() {
                         type="email"
                         placeholder="you@example.com"
                         required
+                        readOnly={isSubmitting}
+                        onChange={(event) => handleEdit("email", event.currentTarget.value)}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "email-error" : undefined}
                         className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/60 focus:ring-2 focus:ring-primary/10"
                       />
+                      <FieldError field="email" errors={errors} />
                     </div>
                   </div>
               
@@ -251,33 +295,43 @@ export function ContactPreview() {
                       rows={5}
                       placeholder="Tell me about the project..."
                       required
+                      readOnly={isSubmitting}
+                      onChange={(event) => handleEdit("message", event.currentTarget.value)}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? "message-limit message-error" : "message-limit"}
                       className="w-full resize-none rounded-lg border border-border bg-background px-3 py-3 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/60 focus:ring-2 focus:ring-primary/10"
                     />
+                    <p id="message-limit" className="text-xs text-muted-foreground">
+                      Up to {contactLimits.message.toLocaleString("en-US")} characters.
+                    </p>
+                    <FieldError field="message" errors={errors} />
                   </div>
               
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="inline-flex h-11 w-fit items-center justify-self-start gap-2 rounded-[10px] bg-primary px-4 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 active:bg-primary/80 min-[560px]:px-5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                  >
-                    {isSubmitting ? "Sending..." : "Send Message"}
-                    <Send className="size-4" aria-hidden="true" />
-                  </button>
-              
-                  {status && (
-                    <p
-                      role="status"
-                      aria-live="polite"
-                      className={cn(
-                        "text-sm",
-                        status.type === "success"
-                          ? "text-green-600 dark:text-green-400"
-                          : "text-destructive",
-                      )}
+                  <div>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="inline-flex h-11 w-fit items-center justify-center gap-2 rounded-[10px] bg-primary px-4 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 active:bg-primary/80 min-[560px]:px-5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
-                      {status.message}
-                    </p>
-                  )}
+                      {isSubmitting ? "Sending..." : "Send Message"}
+                      <Send className="size-4" aria-hidden="true" />
+                    </button>
+                    <div role="status" aria-atomic="true" className="text-sm">
+                      {status === "success" && (
+                        <p className="mt-4 text-green-700 dark:text-green-400">
+                          Your message has been sent.
+                        </p>
+                      )}
+                      {status === "delivery-error" && (
+                        <p className="mt-4 text-destructive">
+                          Your message couldn’t be sent. Try again or{" "}
+                          <a href={contactEmailHref} className="font-medium underline">
+                            email me directly
+                          </a>.
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </form>
             </div>

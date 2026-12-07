@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server"
-
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+import { validateContact } from "@/lib/contact-validation"
 
 export async function POST(request: Request) {
   try {
@@ -15,32 +14,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true })
     }
 
-    if (!name || !email || !message) {
+    const errors = validateContact({ name, email, message })
+    const [firstError] = Object.values(errors)
+    if (firstError) {
       return NextResponse.json(
-        {
-          ok: false,
-          error: "Please complete all required fields.",
-        },
-        { status: 400 },
-      )
-    }
-
-    if (!emailPattern.test(email)) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "Please enter a valid email address.",
-        },
-        { status: 400 },
-      )
-    }
-
-    if (name.length > 100 || email.length > 254 || message.length > 2000) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "One or more fields are too long.",
-        },
+        { ok: false, error: firstError, errors },
         { status: 400 },
       )
     }

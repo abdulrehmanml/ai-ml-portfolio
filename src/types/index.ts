@@ -9,6 +9,7 @@ export type Project = {
   technologies: string[]
   keyWork: string[]
   image: string
+  previewCaption: string
   href: string
   githubUrl: string
   liveDemoUrl?: string

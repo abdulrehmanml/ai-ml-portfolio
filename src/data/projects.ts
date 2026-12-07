@@ -4,6 +4,7 @@ export const projects: Project[] = [
   {
     slug: "customer-churn-prediction",
     title: "Customer Churn Prediction",
+    previewCaption: "the customer churn prediction form",
     category: "Machine Learning",
     description:
       "A machine learning application that estimates customer churn likelihood from customer, service, contract, and billing information.",
@@ -47,6 +48,7 @@ export const projects: Project[] = [
   {
     slug: "sentiment-analysis",
     title: "Sentiment Analysis App",
+    previewCaption: "the sentiment analysis form",
     category: "NLP",
     description:
       "A three-class sentiment analysis application that classifies text into positive, negative, and neutral sentiment using NLP and machine learning.",
@@ -81,6 +83,7 @@ export const projects: Project[] = [
   {
     slug: "agrofarm-ai",
     title: "AgroFarm AI",
+    previewCaption: "the crop and field advice interface",
     category: "Generative AI",
     description:
       "A RAG-based agriculture advisor that retrieves relevant knowledge and generates context-aware responses through a Streamlit application.",
@@ -116,6 +119,7 @@ export const projects: Project[] = [
   {
     slug: "ecommerce-sales-profitability-analysis",
     title: "E-Commerce Sales & Profitability Analysis",
+    previewCaption: "the sales and profitability dashboard",
     category: "Data Analysis",
     description:
       "A data analysis project that explores e-commerce sales, profitability, customer segments, products, regions, and discount patterns.",
@@ -161,6 +165,7 @@ export const projects: Project[] = [
   {
     slug: "aws-secure-web-hosting-infrastructure",
     title: "AWS Secure Web Hosting Infrastructure",
+    previewCaption: "the EC2 and S3 architecture diagram",
     category: "Cloud Computing",
     description:
       "A hands-on AWS infrastructure project covering secure web hosting, identity and access management, private storage, backup, cost monitoring, and network troubleshooting.",

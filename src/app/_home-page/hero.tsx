@@ -62,7 +62,7 @@ type WorkflowItemProps = {
 
 function WorkflowItem({ icon: Icon, label }: WorkflowItemProps) {
   return (
-    <div className="mx-2 flex min-h-11 items-center gap-3 rounded-lg border border-[#D1D9E6] bg-background/45 px-2 min-[560px]:mx-3 min-[560px]:px-3 dark:border-[#414B5C]">
+    <div className="flex min-h-11 items-center gap-3 rounded-lg border border-[#D1D9E6] bg-background/45 px-2 min-[560px]:px-3 dark:border-[#414B5C]">
       <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
         <Icon className="size-4" aria-hidden="true" />
       </div>
@@ -143,19 +143,19 @@ export function Hero() {
           </StaggerContainer>
 
           {/* AI / ML engineering visual */}
-          <div className="relative mx-auto grid w-full max-w-70 items-center justify-items-center xl:min-h-97.5 xl:max-w-full xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] xl:grid-rows-3 xl:gap-x-3 xl:p-2 xl:scale-[0.9] min-[1366px]:scale-100">
+          <div className="relative mx-auto grid w-full max-w-70 items-center justify-items-center xl:min-h-97.5 xl:max-w-full xl:grid-cols-[fit-content(7.5rem)_minmax(0,1fr)_fit-content(7.5rem)] xl:grid-rows-3 xl:gap-x-2 xl:py-2 xl:scale-[0.9] min-[1366px]:scale-100">
             {/* Ambient glow */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-[28%] hidden rounded-full bg-primary/2 blur-2xl xl:block" />
 
             {/* Central engineering panel */}
-            <div className="relative w-full min-w-0 rounded-2xl border border-border bg-card p-5 shadow-[0_12px_32px_-20px_var(--primary)] xl:col-start-2 xl:row-start-1 xl:row-span-3">
+            <div className="relative w-fit max-w-full min-w-0 rounded-2xl border border-border bg-card p-5 shadow-[0_12px_32px_-20px_var(--primary)] xl:col-start-2 xl:row-start-1 xl:row-span-3">
               {/* Header */}
-              <div className="flex items-center justify-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <BrainCircuit className="size-5" aria-hidden="true" />
                 </div>
 
-                <div className="min-w-0 xl:text-center">
+                <div className="min-w-0 text-left">
                   <p className="text-base font-semibold leading-tight tracking-tight text-foreground xl:text-[21px]">
                     AI / ML Engineering
                   </p>
@@ -167,7 +167,7 @@ export function Hero() {
               </div>
 
               {/* Vertical workflow */}
-              <div className="mt-4 space-y-1.5">
+              <div className="mx-5.5 mt-4 space-y-1.5 contain-[inline-size] xl:mx-6">
                 <WorkflowItem icon={Database} label="Data" />
 
                 <WorkflowItem icon={Network} label="Model" />

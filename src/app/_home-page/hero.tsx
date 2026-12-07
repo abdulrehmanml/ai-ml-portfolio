@@ -29,7 +29,8 @@ function TechNode({
 }: TechNodeProps) {
   return (
     <div
-      className={`group flex w-fit items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-2 text-xs font-medium text-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/10 hover:text-primary hover:shadow-[0_4px_18px_-8px_var(--primary)] dark:bg-card dark:hover:border-primary/70 dark:hover:bg-primary/15 dark:hover:text-primary dark:hover:shadow-[0_4px_20px_-8px_var(--primary)] ${className ?? ""}`}
+      aria-hidden="true"
+      className={`group flex w-fit max-w-full items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-2 text-xs font-medium text-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/10 hover:text-primary hover:shadow-[0_4px_18px_-8px_var(--primary)] dark:bg-card dark:hover:border-primary/70 dark:hover:bg-primary/15 dark:hover:text-primary dark:hover:shadow-[0_4px_20px_-8px_var(--primary)] ${className ?? ""}`}
     >
       {iconSrc ? (
         <Image
@@ -49,7 +50,7 @@ function TechNode({
         />
       ) : null}
 
-      <span className="whitespace-nowrap">{label}</span>
+      <span className="min-w-0 wrap-break-word">{label}</span>
     </div>
   )
 }
@@ -61,7 +62,7 @@ type WorkflowItemProps = {
 
 function WorkflowItem({ icon: Icon, label }: WorkflowItemProps) {
   return (
-    <div className="mx-2 flex h-11 items-center gap-3 rounded-lg border border-[#D1D9E6] bg-background/45 px-2 min-[560px]:mx-3 min-[560px]:px-3 dark:border-[#414B5C]">
+    <div className="mx-2 flex min-h-11 items-center gap-3 rounded-lg border border-[#D1D9E6] bg-background/45 px-2 min-[560px]:mx-3 min-[560px]:px-3 dark:border-[#414B5C]">
       <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
         <Icon className="size-4" aria-hidden="true" />
       </div>
@@ -71,7 +72,7 @@ function WorkflowItem({ icon: Icon, label }: WorkflowItemProps) {
       </span>
 
       <span
-        className="ml-auto h-px w-10 shrink-0 bg-[#C3CDDA] dark:bg-[#566273]"
+        className="ml-auto h-px w-10 bg-[#C3CDDA] dark:bg-[#566273]"
         aria-hidden="true"
       />
     </div>
@@ -82,7 +83,7 @@ export function Hero() {
   return (
     <Section className="relative flex min-h-0 items-center overflow-hidden pt-24 pb-14 min-[390px]:pt-26 min-[560px]:pt-28 min-[560px]:pb-16 sm:pt-28 sm:pb-16 md:pt-32 md:pb-20 lg:pt-24 lg:pb-16 xl:pt-28 xl:pb-20 2xl:pt-32 2xl:pb-24">
       <Container>
-        <div className="relative mx-auto grid w-full min-w-0 grid-cols-1 items-center gap-8 lg:max-w-225 xl:max-w-290 xl:grid-cols-[minmax(0,1fr)_580px] xl:gap-6 2xl:max-w-330 2xl:gap-10 min-[1800px]:max-w-360">
+        <div className="relative mx-auto grid w-full min-w-0 grid-cols-1 items-center gap-6 min-[560px]:gap-8 lg:max-w-225 xl:max-w-290 xl:grid-cols-[minmax(0,1fr)_580px] xl:gap-6 2xl:max-w-330 2xl:gap-10 min-[112.5rem]:max-w-360">
           {/* Main content */}
           <StaggerContainer className="relative z-10 w-full min-w-0 max-w-3xl lg:max-w-none">
             <StaggerItem>
@@ -93,10 +94,10 @@ export function Hero() {
 
             <StaggerItem>
               <h1 className="w-full min-w-0 text-[30px] font-semibold leading-[1.08] tracking-tight text-left min-[390px]:text-[32px] min-[560px]:text-[40px] md:text-5xl lg:text-[clamp(40px,3.8vw,48px)] xl:text-[clamp(44px,3.5vw,54px)] 2xl:text-[clamp(54px,3.7vw,68px)] min-[1800px]:text-[clamp(64px,3.8vw,72px)]">
-                <span className="inline 2xl:block 2xl:whitespace-nowrap">
+                <span className="inline 2xl:block">
                   Building AI/ML systems
                 </span>{" "}
-                <span className="inline text-primary text-[0.96em] 2xl:block 2xl:whitespace-nowrap">
+                <span className="inline text-primary text-[0.96em] 2xl:block">
                   from data to deployment
                 </span>
               </h1>
@@ -142,27 +143,24 @@ export function Hero() {
           </StaggerContainer>
 
           {/* AI / ML engineering visual */}
-          <div
-            aria-hidden="true"
-            className="relative mx-auto hidden h-97.5 w-145 max-w-full overflow-hidden xl:block xl:scale-[0.9] xl:origin-center min-[1366px]:scale-100"
-          >
+          <div className="relative mx-auto grid w-full max-w-70 items-center justify-items-center xl:min-h-97.5 xl:max-w-full xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] xl:grid-rows-3 xl:gap-x-3 xl:p-2 xl:scale-[0.9] min-[1366px]:scale-100">
             {/* Ambient glow */}
-            <div className="absolute inset-[28%] rounded-full bg-primary/2 blur-2xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-[28%] hidden rounded-full bg-primary/2 blur-2xl xl:block" />
 
             {/* Central engineering panel */}
-            <div className="absolute left-1/2 top-1/2 z-10 w-70 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-card p-5 shadow-[0_12px_32px_-20px_var(--primary)]">
+            <div className="relative w-full min-w-0 rounded-2xl border border-border bg-card p-5 shadow-[0_12px_32px_-20px_var(--primary)] xl:col-start-2 xl:row-start-1 xl:row-span-3">
               {/* Header */}
               <div className="flex items-center justify-center gap-3">
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <BrainCircuit className="size-5" aria-hidden="true" />
                 </div>
 
-                <div className="w-47.5 text-center">
-                  <p className="whitespace-nowrap text-[21px] font-semibold leading-5 tracking-tight text-foreground">
+                <div className="min-w-0 xl:text-center">
+                  <p className="text-base font-semibold leading-tight tracking-tight text-foreground xl:text-[21px]">
                     AI / ML Engineering
                   </p>
 
-                  <p className="mt-0.5 whitespace-nowrap font-mono text-[13px] font-medium leading-4 tracking-[0.17em] text-muted-foreground">
+                  <p className="mt-1 font-mono text-[10px] font-medium leading-snug tracking-[0.12em] text-muted-foreground min-[390px]:text-[11px] min-[390px]:tracking-[0.14em] xl:text-[13px] xl:tracking-[0.17em]">
                     END-TO-END WORKFLOW
                   </p>
                 </div>
@@ -182,7 +180,7 @@ export function Hero() {
 
             {/* Python — X only */}
             <Float
-              className="absolute left-0 top-[6%] z-20 min-[768px]:left-[6%] lg:hidden xl:block xl:left-[6%] xl:top-[6%]"
+              className="hidden min-w-0 max-w-full xl:col-start-1 xl:row-start-1 xl:block"
               delay={0.2}
               x={[0, 6, -5, 4, 0]}
               y={[0, 0, 0, 0, 0]}
@@ -192,7 +190,7 @@ export function Hero() {
 
             {/* Scikit-learn — Y only */}
             <Float
-              className="absolute right-0 top-[10%] z-20 min-[768px]:right-[4%] lg:right-1.5 lg:top-0 xl:right-[4%] xl:top-[10%]"
+              className="hidden min-w-0 max-w-full xl:col-start-3 xl:row-start-1 xl:block"
               delay={0.9}
               x={[0, 0, 0, 0, 0]}
               y={[0, -5, 6, -4, 0]}
@@ -205,7 +203,7 @@ export function Hero() {
 
             {/* RAG — 2D */}
             <Float
-              className="absolute left-0 top-[48%] z-20 min-[768px]:left-[10%] lg:left-[calc(50%-40px)] lg:top-0 xl:left-[10%] xl:top-[48%]"
+              className="hidden min-w-0 max-w-full xl:col-start-1 xl:row-start-2 xl:block"
               delay={1.2}
               x={[0, 5, -4, 3, 0]}
               y={[0, -5, 6, -4, 0]}
@@ -219,7 +217,7 @@ export function Hero() {
 
             {/* API — X only */}
             <Float
-              className="absolute right-0 top-[46%] z-20 min-[768px]:right-[6%] lg:left-[calc(50%-28px)] lg:right-auto lg:top-auto lg:bottom-[2%] xl:left-auto xl:right-[6%] xl:top-[46%] xl:bottom-auto"
+              className="hidden min-w-0 max-w-full xl:col-start-3 xl:row-start-2 xl:block"
               delay={1.7}
               x={[0, -5, 6, -4, 0]}
               y={[0, 0, 0, 0, 0]}
@@ -233,7 +231,7 @@ export function Hero() {
 
             {/* Git — 2D */}
             <Float
-              className="absolute bottom-[2%] left-0 z-20 min-[768px]:left-[8%]"
+              className="hidden min-w-0 max-w-full xl:col-start-1 xl:row-start-3 xl:block"
               delay={0.6}
               x={[0, -5, 6, -4, 0]}
               y={[0, 5, -6, 4, 0]}
@@ -247,7 +245,7 @@ export function Hero() {
 
             {/* Cloud — Y only */}
             <Float
-              className="absolute bottom-[2%] right-0 z-20 min-[768px]:right-[8%]"
+              className="hidden min-w-0 max-w-full xl:col-start-3 xl:row-start-3 xl:block"
               delay={1.5}
               x={[0, 0, 0, 0, 0]}
               y={[0, 5, -6, 4, 0]}
@@ -258,37 +256,6 @@ export function Hero() {
                 iconClassName="text-primary"
               />
             </Float>
-          </div>
-        </div>
-
-        {/* Mobile / tablet AI / ML visual */}
-        <div className="mt-6 flex w-full justify-center min-[560px]:mt-8 xl:hidden">
-          <div className="mx-auto w-full max-w-70 rounded-2xl border border-border bg-card p-5 shadow-[0_12px_30px_-20px_var(--primary)]">
-            <div className="flex items-center justify-center gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <BrainCircuit className="size-5" aria-hidden="true" />
-              </div>
-
-              <div className="min-w-0">
-                <p className="text-base font-semibold leading-5 tracking-tight text-foreground">
-                  AI / ML Engineering
-                </p>
-
-                <p className="mt-1 font-mono text-[10px] font-medium leading-4 tracking-[0.12em] text-muted-foreground min-[390px]:text-[11px] min-[390px]:tracking-[0.14em]">
-                  END-TO-END WORKFLOW
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4 space-y-1.5">
-              <WorkflowItem icon={Database} label="Data" />
-
-              <WorkflowItem icon={Network} label="Model" />
-
-              <WorkflowItem icon={Server} label="API" />
-
-              <WorkflowItem icon={Cloud} label="Deploy" />
-            </div>
           </div>
         </div>
       </Container>

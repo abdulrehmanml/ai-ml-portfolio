@@ -116,7 +116,6 @@ function InquiryTopicField({
 }) {
   const slug = useSearchParams().get("service")
   const service = serviceTopics.find((item) => item.slug === slug)
-  if (!service) return null
 
   return (
     <div className="grid w-full min-w-0 gap-2">
@@ -124,17 +123,18 @@ function InquiryTopicField({
         Inquiry topic <span className="text-muted-foreground">(optional)</span>
       </label>
       <input
-        key={service.slug}
+        key={service?.slug ?? ""}
         id="topic"
         name="topic"
         type="text"
-        defaultValue={service.title}
+        placeholder="e.g., Build an AI support assistant"
+        defaultValue={service?.title ?? ""}
         maxLength={contactLimits.topic}
         readOnly={isSubmitting}
         onChange={(event) => onEdit(event.currentTarget.value)}
         aria-invalid={Boolean(errors.topic)}
         aria-describedby={errors.topic ? "topic-error" : undefined}
-        className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary/60 focus:ring-2 focus:ring-primary/10"
+        className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/60 focus:ring-2 focus:ring-primary/10"
       />
       <FieldError field="topic" errors={errors} />
     </div>

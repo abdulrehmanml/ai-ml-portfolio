@@ -158,7 +158,7 @@ export const projects: Project[] = [
     githubUrl:
       "https://github.com/abdulrehman-02/ecommerce-sales-profitability-analysis",
     documentationUrl:
-      "https://github.com/abdulrehmanml/aws-secure-web-hosting-infrastructure/blob/main/documentation/AWSProjectDocumentation.pdf",
+      "https://github.com/abdulrehmanml/ecommerce-sales-profitability-analysis/blob/main/ecommerce-sales-analysis-report.pdf",
     projectLinksDescription: "Explore the source code and documentation",
   },
 
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     githubUrl:
       "https://github.com/abdulrehmanml/aws-secure-web-hosting-infrastructure",
     documentationUrl:
-      "https://github.com/abdulrehmanml/ecommerce-sales-profitability-analysis/blob/main/ecommerce-sales-analysis-report.pdf",
+      "https://github.com/abdulrehmanml/aws-secure-web-hosting-infrastructure/blob/main/documentation/AWSProjectDocumentation.pdf",
     projectLinksDescription:
       "Explore the AWS implementation and documentation",
   },

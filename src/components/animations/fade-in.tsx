@@ -13,8 +13,8 @@ export function FadeIn({ children, className }: FadeInProps) {
     <motion.div
       data-reduced-motion="visible"
       className={className}
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
+      initial={false}
+      whileInView={{ opacity: [0, 1] }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{
         duration: 0.6,

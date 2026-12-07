@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
-import { Suspense, useState, type FormEvent } from "react"
+import { Suspense, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react"
 import { ArrowUpRight, Mail, Send } from "lucide-react"
 import { SiGithub } from "@icons-pack/react-simple-icons"
 import { cn } from "@/lib/utils"
@@ -34,7 +34,8 @@ function LinkedinIcon({ className }: { className?: string }) {
   )
 }
 
-const contactEmailHref = "mailto:hello.arehmanmughal@gmail.com"
+const contactEmail = "hello.arehmanmughal@gmail.com"
+const contactEmailHref = `mailto:${contactEmail}`
 
 const contactLinks = [
   {
@@ -73,6 +74,31 @@ function FieldError({
       {errors[field]}
     </p>
   )
+}
+
+const subscribeToHydration = () => () => {}
+
+function ContactForm({
+  children,
+  onSubmit,
+}: {
+  children: ReactNode
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void
+}) {
+  const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false)
+
+  if (!hydrated) {
+    return (
+      <p className="text-sm leading-6">
+        Send your project details to{" "}
+        <a className="wrap-anywhere font-medium text-primary underline" href={contactEmailHref}>
+          {contactEmail}
+        </a>.
+      </p>
+    )
+  }
+
+  return <form method="post" onSubmit={onSubmit} noValidate>{children}</form>
 }
 
 type ServiceTopic = Pick<Service, "slug" | "title">
@@ -210,7 +236,7 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
                 Contact
               </p>
         
-              <h2 className="home-section-heading w-full min-w-0 2xl:whitespace-nowrap">
+              <h2 className="home-section-heading w-full min-w-0">
                 <span>Have a project?</span>{" "}
                 <span className="text-primary">Let&apos;s make it real</span>
               </h2>
@@ -258,12 +284,8 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
               
           {/* Contact form */}
           <SlideUp>
-            <div className="mx-auto w-full min-w-0">
-              <form
-                className="mx-auto w-full min-w-0 max-w-md rounded-xl border border-border/70 bg-card/40 p-4 min-[390px]:p-5 min-[560px]:p-6 lg:mx-0 xl:max-w-xl 2xl:max-w-2xl"
-                onSubmit={handleSubmit}
-                noValidate
-              >
+            <div className="mx-auto w-full min-w-0 max-w-md rounded-xl border border-border/70 bg-card/40 p-4 min-[390px]:p-5 min-[560px]:p-6 lg:mx-0 xl:max-w-xl 2xl:max-w-2xl">
+              <ContactForm onSubmit={handleSubmit}>
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="website">Website</label>
                   <input
@@ -385,7 +407,7 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
                     </div>
                   </div>
                 </div>
-              </form>
+              </ContactForm>
             </div>
           </SlideUp>
         </div>

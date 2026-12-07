@@ -48,28 +48,15 @@ export function FeaturedProjects() {
           </FadeIn>
 
           {/* Project grid */}
-          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 justify-items-center gap-x-6 gap-y-7 min-[560px]:gap-x-7 min-[560px]:gap-y-8 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-3">
-            {featuredProjects.map((project, index) => {
-              const isThirdProject = index === 2
-            
-              return (
-                <div
-                  key={project.slug}
-                  className={[
-                    "w-full min-w-0 max-w-[384px]",
-                    isThirdProject
-                      ? "md:col-span-2 md:w-1/2 lg:col-span-1 lg:w-full"
-                      : "",
-                  ].join(" ")}
-                >
-                  <ProjectCard
-                    project={project}
-                    priority={index === 0}
-                    compact
-                  />
-                </div>
-              )
-            })}
+          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 justify-items-center gap-x-6 gap-y-7 min-[560px]:gap-x-7 min-[560px]:gap-y-8 md:grid-cols-4 lg:grid-cols-3">
+            {featuredProjects.map((project, index) => (
+              <div
+                key={project.slug}
+                className="w-full min-w-0 max-w-sm md:max-lg:col-span-2 md:max-lg:last:odd:col-start-2"
+              >
+                <ProjectCard project={project} priority={index === 0} compact />
+              </div>
+            ))}
           </div>
         </div>
       </Container>

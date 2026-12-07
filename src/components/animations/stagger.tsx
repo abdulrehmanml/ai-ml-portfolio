@@ -9,7 +9,6 @@ type StaggerProps = {
 }
 
 const containerVariants = {
-  hidden: {},
   visible: {
     transition: {
       staggerChildren: motionStagger.normal,
@@ -18,13 +17,9 @@ const containerVariants = {
 }
 
 const itemVariants = {
-  hidden: {
-    opacity: 0,
-    y: motionDistance.enter,
-  },
   visible: {
-    opacity: 1,
-    y: 0,
+    opacity: [0, 1],
+    y: [motionDistance.enter, 0],
     transition: {
       duration: motionDuration.enter,
       ease: motionEase,
@@ -40,7 +35,7 @@ export function StaggerContainer({
     <motion.div
       className={className}
       variants={containerVariants}
-      initial="hidden"
+      initial={false}
       whileInView="visible"
       viewport={motionViewport}
     >

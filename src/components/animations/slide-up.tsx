@@ -13,8 +13,8 @@ export function SlideUp({ children, className }: SlideUpProps) {
     <motion.div
       data-reduced-motion="visible"
       className={className}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={false}
+      whileInView={{ opacity: [0, 1], y: [18, 0] }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{
         duration: 0.6,

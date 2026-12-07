@@ -3,8 +3,5 @@ export function scrollToSection(sectionId: string) {
 
   if (!section) return
 
-  section.scrollIntoView({
-    behavior: "smooth",
-    block: "start",
-  })
+  section.scrollIntoView({ block: "start" })
 }

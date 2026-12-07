@@ -26,7 +26,7 @@ export function FeaturedProjects() {
                   Featured Work
                 </p>
 
-                <h2 className="w-full min-w-0 text-left text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:whitespace-nowrap xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                <h2 className="home-section-heading w-full min-w-0 text-left">
                   Projects built with{" "}
                   <span className="text-primary">
                     data, machine learning, and AI

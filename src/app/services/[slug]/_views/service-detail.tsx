@@ -220,12 +220,12 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                 <StaggerContainer className="mx-auto grid w-fit min-w-0 max-w-full gap-0 xl:mx-0">
                   {service.process.map((step, index) => (
                     <StaggerItem key={step}>
-                      <div className="group relative grid min-w-0 gap-3 px-3 py-5 before:absolute before:inset-x-4 before:top-0 before:border-t-2 before:border-border/80 min-[560px]:before:inset-x-0 min-[560px]:grid-cols-[56px_max-content] min-[560px]:items-center min-[560px]:gap-5">
+                      <div className="group relative grid min-w-0 gap-3 px-3 py-5 before:absolute before:inset-x-4 before:top-0 before:border-t-2 before:border-border/80 min-[560px]:before:inset-x-0 min-[560px]:grid-cols-[56px_minmax(0,1fr)] min-[560px]:items-baseline min-[560px]:gap-5">
                         <span className="px-6 font-mono text-xs font-medium text-primary min-[560px]:pl-8 min-[560px]:pr-0">
                           {String(index + 1).padStart(2, "0")}
                         </span>
 
-                        <p className="min-w-0 whitespace-normal px-6 text-sm font-medium leading-6 transition-colors duration-200 group-hover:text-primary min-[560px]:pl-8 min-[560px]:pr-3 min-[560px]:text-base min-[560px]:whitespace-nowrap">
+                        <p className="min-w-0 px-6 text-sm font-medium leading-6 transition-colors duration-200 group-hover:text-primary min-[560px]:pl-8 min-[560px]:pr-3 min-[560px]:text-base">
                           {step}
                         </p>
                       </div>

@@ -134,7 +134,7 @@ export function ContactPreview() {
                 Contact
               </p>
         
-              <h2 className="w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px] 2xl:whitespace-nowrap">
+              <h2 className="home-section-heading w-full min-w-0 2xl:whitespace-nowrap">
                 <span>Have a project?</span>{" "}
                 <span className="text-primary">Let&apos;s make it real</span>
               </h2>

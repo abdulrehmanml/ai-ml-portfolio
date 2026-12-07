@@ -18,6 +18,7 @@ type ServiceDetailProps = { service: Service }
 
 export function ServiceDetail({ service }: ServiceDetailProps) {
   const Icon = service.icon
+  const contactHref = `/?service=${encodeURIComponent(service.slug)}#contact`
 
   const longestCapability = service.capabilities.reduce(
     (longest, capability) =>
@@ -31,7 +32,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
 
   return (
     <>
-      <Navbar />
+      <Navbar contactHref={contactHref} />
 
       <main className="bg-background">
         {/* Hero */}
@@ -295,9 +296,9 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
               </div>
             </FadeIn>
             {relatedProjects.length > 0 ? (
-              <StaggerContainer className="mx-auto mt-10 flex w-full max-w-6xl flex-wrap justify-center gap-4 px-4 min-[560px]:px-0">
+              <div className="mx-auto mt-10 flex w-full max-w-6xl flex-wrap justify-center gap-4 px-4 min-[560px]:px-0">
                 {relatedProjects.map((project) => (
-                  <StaggerItem
+                  <div
                     key={project.slug}
                     className={[
                       "w-full min-w-0 max-w-105",
@@ -310,9 +311,9 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                     ].join(" ")}
                   >
                     <ProjectCard project={project} showImage={false} />
-                  </StaggerItem>
+                  </div>
                 ))}
-              </StaggerContainer>
+              </div>
             ) : (
               <div className="mt-10 max-w-2xl border-t border-border pt-6">
                 <p className="text-sm leading-6 text-muted-foreground">
@@ -333,13 +334,13 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
         <Section id="service-cta">
           <Container>
             <FadeIn>
-              <div className="project-card-shadow mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-6 rounded-2xl border border-border bg-card p-6 min-[560px]:p-7 lg:w-fit lg:flex-row lg:items-center lg:gap-x-6 xl:gap-x-8 lg:px-8 lg:py-7">
-                <div className="min-w-0 lg:w-fit lg:flex-none">
+              <div className="project-card-shadow mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-6 rounded-2xl border border-border bg-card p-6 min-[560px]:p-7 lg:w-fit lg:flex-row lg:flex-wrap lg:items-center lg:px-8 lg:py-7 xl:gap-x-8">
+                <div className="min-w-0 max-w-full">
                   <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
                     Start a Project
                   </p>
 
-                  <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px] 2xl:whitespace-nowrap">
+                  <h2 className="mt-4 w-full min-w-0 wrap-break-word text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
                     Need help with{" "}
                     <span className="text-primary">{service.title}?</span>
                   </h2>
@@ -350,7 +351,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                 </div>
 
                 <ContactCtaLink
-                  href="/#contact"
+                  href={contactHref}
                   ctaLocation="service_page"
                   className="group mx-auto inline-flex h-11 w-fit shrink-0 items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:mx-0"
                 >

@@ -1,10 +1,12 @@
 "use client"
 
 import Link from "next/link"
-import { useState, type FormEvent } from "react"
+import { useSearchParams } from "next/navigation"
+import { Suspense, useState, type FormEvent } from "react"
 import { ArrowUpRight, Mail, Send } from "lucide-react"
 import { SiGithub } from "@icons-pack/react-simple-icons"
 import { cn } from "@/lib/utils"
+import type { Service } from "@/data/services"
 import {
   contactFieldError,
   contactFields,
@@ -73,7 +75,47 @@ function FieldError({
   )
 }
 
-export function ContactPreview() {
+type ServiceTopic = Pick<Service, "slug" | "title">
+
+function InquiryTopicField({
+  serviceTopics,
+  isSubmitting,
+  errors,
+  onEdit,
+}: {
+  serviceTopics: ServiceTopic[]
+  isSubmitting: boolean
+  errors: ContactErrors
+  onEdit: (value: string) => void
+}) {
+  const slug = useSearchParams().get("service")
+  const service = serviceTopics.find((item) => item.slug === slug)
+  if (!service) return null
+
+  return (
+    <div className="grid w-full min-w-0 gap-2">
+      <label htmlFor="topic" className="text-sm font-medium text-foreground">
+        Inquiry topic <span className="text-muted-foreground">(optional)</span>
+      </label>
+      <input
+        key={service.slug}
+        id="topic"
+        name="topic"
+        type="text"
+        defaultValue={service.title}
+        maxLength={contactLimits.topic}
+        readOnly={isSubmitting}
+        onChange={(event) => onEdit(event.currentTarget.value)}
+        aria-invalid={Boolean(errors.topic)}
+        aria-describedby={errors.topic ? "topic-error" : undefined}
+        className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary/60 focus:ring-2 focus:ring-primary/10"
+      />
+      <FieldError field="topic" errors={errors} />
+    </div>
+  )
+}
+
+export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[] }) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [status, setStatus] = useState<"success" | "delivery-error" | null>(null)
   const [errors, setErrors] = useState<ContactErrors>({})
@@ -106,6 +148,7 @@ export function ContactPreview() {
     const values = {
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
+      topic: String(formData.get("topic") ?? ""),
       message: String(formData.get("message") ?? ""),
     }
 
@@ -281,6 +324,15 @@ export function ContactPreview() {
                     </div>
                   </div>
               
+                  <Suspense fallback={null}>
+                    <InquiryTopicField
+                      serviceTopics={serviceTopics}
+                      isSubmitting={isSubmitting}
+                      errors={errors}
+                      onEdit={(value) => handleEdit("topic", value)}
+                    />
+                  </Suspense>
+
                   <div className="grid w-full min-w-0 gap-2">
                     <label
                       htmlFor="message"

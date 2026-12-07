@@ -1,9 +1,9 @@
-export const contactLimits = { name: 100, email: 254, message: 2000 } as const
+export const contactLimits = { name: 100, email: 254, topic: 120, message: 2000 } as const
 export type ContactField = keyof typeof contactLimits
 export type ContactErrors = Partial<Record<ContactField, string>>
 
-const labels = { name: "Name", email: "Email", message: "Message" }
-const requiredMessages = {
+const labels = { name: "Name", email: "Email", topic: "Inquiry topic", message: "Message" }
+const requiredMessages: Partial<Record<ContactField, string>> = {
   name: "Enter your name.",
   email: "Enter your email address.",
   message: "Enter a message about your project.",
@@ -11,7 +11,7 @@ const requiredMessages = {
 // Match email-input syntax and require a dotted domain, as the contact API does.
 const emailPattern =
   /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i
-export const contactFields = ["name", "email", "message"] as const
+export const contactFields = ["name", "email", "topic", "message"] as const
 
 export function contactFieldError(field: ContactField, value: string) {
   const text = value.trim()

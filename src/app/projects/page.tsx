@@ -10,7 +10,6 @@ import { Navbar } from "@/components/layout/navbar"
 import { Section } from "@/components/layout/section"
 import { ProjectCard } from "@/components/project-card/project-card"
 import { projects } from "@/data/projects"
-import { StaggerContainer, StaggerItem } from "@/components/animations/stagger"
 import { SectionDivider } from "@/components/ui/section-divider"
 
 export const metadata: Metadata = {
@@ -88,7 +87,7 @@ export default function ProjectsPage() {
                 </h2>
               </div>
             </FadeIn>
-            <StaggerContainer className="mx-auto mt-12 grid w-full max-w-7xl grid-cols-1 justify-items-center gap-x-6 gap-y-7 min-[560px]:grid-cols-4 min-[560px]:gap-x-7 min-[560px]:gap-y-8 lg:grid-cols-6">
+            <div className="mx-auto mt-12 grid w-full max-w-7xl grid-cols-1 justify-items-center gap-x-6 gap-y-7 min-[560px]:grid-cols-4 min-[560px]:gap-x-7 min-[560px]:gap-y-8 lg:grid-cols-6">
               {projects.map((project, index) => {
                 const isLastProject = index === projects.length - 1
                 const isPenultimateProject = index === projects.length - 2
@@ -123,7 +122,7 @@ export default function ProjectsPage() {
                 }
               
                 return (
-                  <StaggerItem
+                  <div
                     key={project.slug}
                     className={[
                       "col-span-1 w-full min-w-0 max-w-[384px] min-[560px]:col-span-2",
@@ -133,10 +132,10 @@ export default function ProjectsPage() {
                     ].join(" ")}
                   >
                     <ProjectCard project={project} compact />
-                  </StaggerItem>
+                  </div>
                 )
               })}
-            </StaggerContainer>
+            </div>
           </Container>
         </Section>
       </main>

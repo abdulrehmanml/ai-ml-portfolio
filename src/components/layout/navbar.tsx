@@ -10,14 +10,6 @@ import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
 import { sendGAEvent } from "@next/third-parties/google"
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Projects", href: "/projects" },
-  { label: "Contact", href: "/#contact" },
-]
-
 type ActiveNav = "Home" | "About" | "Services" | "Projects" | "Contact"
 
 const sectionToNav: Record<string, ActiveNav> = {
@@ -43,8 +35,15 @@ function getRouteActiveNav(pathname: string): ActiveNav {
   return "Home"
 }
 
-export function Navbar() {
+export function Navbar({ contactHref = "/#contact" }: { contactHref?: string }) {
   const pathname = usePathname()
+  const navItems = [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/#about" },
+    { label: "Services", href: "/#services" },
+    { label: "Projects", href: "/projects" },
+    { label: "Contact", href: contactHref },
+  ]
 
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -59,13 +58,17 @@ export function Navbar() {
     event: MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
-    if (href === "/#contact") {
+    if (href === contactHref) {
       sendGAEvent("event", "contact_cta_click", {
         cta_location: "navbar",
       })
     }
 
-    if (href === "/" && pathname === "/") {
+    if (
+      href === "/" &&
+      pathname === "/" &&
+      !new URLSearchParams(window.location.search).has("service")
+    ) {
       event.preventDefault()
 
       setActiveNav("Home")
@@ -220,7 +223,7 @@ export function Navbar() {
         >
           Abdul Rehman
         </Link>
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="flex items-center gap-2 md:gap-1">
           {navItems.map((item) => {
             const isActive = displayedActiveNav === item.label
             return (
@@ -229,7 +232,7 @@ export function Navbar() {
                 href={item.href}
                 onClick={(event) => handleSectionClick(event, item.href)}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm transition-colors duration-200",
+                  "hidden rounded-md px-3 py-2 text-sm transition-colors duration-200 md:block",
                   isActive
                     ? "bg-primary/5 text-primary"
                     : "text-muted-foreground hover:bg-primary/5 hover:text-foreground",
@@ -241,11 +244,9 @@ export function Navbar() {
             )
           })}
           <ThemeToggle />
-        </div>
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
           <Button
             ref={menuButtonRef}
+            className="md:hidden"
             variant="ghost"
             size="icon"
             aria-label={

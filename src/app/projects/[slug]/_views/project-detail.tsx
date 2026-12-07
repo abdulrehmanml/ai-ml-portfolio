@@ -210,70 +210,29 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               </div>
             </FadeIn>
 
-            {/* Desktop workflow */}
-            <StaggerContainer className="mx-auto mt-14 hidden w-full max-w-6xl lg:flex lg:items-start lg:gap-4">
-              {project.workflow.map((step, index) => (
-                <React.Fragment key={`${step}-${index}`}>
-                  {/* Workflow step */}
-                  <StaggerItem className="min-w-0 flex-1">
-                    <div className="group w-full text-center transition-transform duration-300 hover:-translate-y-1">
-                      {/* Node */}
-                      <div className="flex justify-center">
-                        <div className="flex size-12 items-center justify-center rounded-full border border-border bg-background font-mono text-xs font-medium text-primary transition-all duration-300 group-hover:border-primary group-hover:bg-primary/10 group-hover:shadow-[0_0_20px_-8px_var(--primary)]">
-                          {String(index + 1).padStart(2, "0")}
-                        </div>
-                      </div>
-                      {/* Step */}
-                      <h3 className="mt-6 px-2 text-base font-semibold leading-6 tracking-tight transition-colors duration-300 group-hover:text-primary">
-                        {step}
-                      </h3>
-                    </div>
-                  </StaggerItem>
-
-                  {/* Desktop arrow */}
-                  {index < project.workflow.length - 1 && (
-                    <div
-                      className="flex w-12 shrink-0 items-center justify-center pt-4 xl:w-16"
-                      aria-hidden="true"
-                    >
-                      <MoveRight
-                        className="h-7 w-14 text-muted-foreground transition-all duration-300 hover:translate-x-1 hover:text-primary"
-                        strokeWidth={1.5}
-                      />
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
-            </StaggerContainer>
-
-            {/* Mobile / Tablet workflow */}
-            <div className="mt-12 lg:hidden">
-              <StaggerContainer className="flex flex-col items-center">
+            <div className="@container mx-auto w-full max-w-6xl">
+              <StaggerContainer className="mt-12 flex flex-col items-center @6xl:mt-14 @6xl:flex-row @6xl:items-start @6xl:gap-2">
                 {project.workflow.map((step, index) => (
                   <React.Fragment key={`${step}-${index}`}>
-                    {/* Workflow step */}
-                    <StaggerItem>
+                    <StaggerItem className="min-w-0 max-w-full @6xl:flex-auto">
                       <div className="group flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1">
-                        {/* Node */}
                         <div className="flex size-12 items-center justify-center rounded-full border border-border bg-background font-mono text-xs font-medium text-primary transition-all duration-300 group-hover:border-primary group-hover:bg-primary/10 group-hover:shadow-[0_0_20px_-8px_var(--primary)]">
                           {String(index + 1).padStart(2, "0")}
                         </div>
 
-                        {/* Step */}
-                        <h3 className="mt-4 text-base font-semibold leading-6 tracking-tight transition-colors duration-300 group-hover:text-primary">
+                        <h3 className="mt-4 max-w-full wrap-break-word text-base font-semibold leading-6 tracking-tight transition-colors duration-200 group-hover:text-primary @6xl:mt-6">
                           {step}
                         </h3>
                       </div>
                     </StaggerItem>
 
-                    {/* Mobile arrow */}
                     {index < project.workflow.length - 1 && (
                       <div
-                        className="flex h-12 items-center justify-center"
+                        className="flex h-12 shrink-0 items-center justify-center @6xl:w-10"
                         aria-hidden="true"
                       >
                         <MoveRight
-                          className="size-5 rotate-90 text-muted-foreground transition-all duration-300 hover:translate-y-1 hover:text-primary"
+                          className="size-5 rotate-90 text-muted-foreground transition-all duration-300 hover:translate-y-1 hover:text-primary @6xl:h-7 @6xl:w-full @6xl:rotate-0 @6xl:hover:translate-x-1 @6xl:hover:translate-y-0"
                           strokeWidth={1.5}
                         />
                       </div>

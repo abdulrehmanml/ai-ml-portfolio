@@ -220,7 +220,7 @@ export function Navbar() {
         >
           Abdul Rehman
         </Link>
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="flex items-center gap-2 md:gap-1">
           {navItems.map((item) => {
             const isActive = displayedActiveNav === item.label
             return (
@@ -229,7 +229,7 @@ export function Navbar() {
                 href={item.href}
                 onClick={(event) => handleSectionClick(event, item.href)}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm transition-colors duration-200",
+                  "hidden rounded-md px-3 py-2 text-sm transition-colors duration-200 md:block",
                   isActive
                     ? "bg-primary/5 text-primary"
                     : "text-muted-foreground hover:bg-primary/5 hover:text-foreground",
@@ -241,11 +241,9 @@ export function Navbar() {
             )
           })}
           <ThemeToggle />
-        </div>
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
           <Button
             ref={menuButtonRef}
+            className="md:hidden"
             variant="ghost"
             size="icon"
             aria-label={

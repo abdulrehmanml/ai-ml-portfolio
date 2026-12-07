@@ -6,14 +6,20 @@ import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
 
-const emptySubscribe = () => () => {}
 const THEME_HINT_KEY = "dark-mode-hint-seen"
+const DESKTOP_NAV_QUERY = "(min-width: 48rem)"
+
+function subscribeToDesktopLayout(onChange: () => void) {
+  const query = window.matchMedia(DESKTOP_NAV_QUERY)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
+}
 
 export function ThemeToggle() {
-  const mounted = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false,
+  const isDesktop = useSyncExternalStore<boolean | null>(
+    subscribeToDesktopLayout,
+    () => window.matchMedia(DESKTOP_NAV_QUERY).matches,
+    () => null,
   )
 
   const { resolvedTheme, setTheme } = useTheme()
@@ -22,15 +28,13 @@ export function ThemeToggle() {
   const isDark = resolvedTheme === "dark"
 
   const showHint =
-    mounted &&
-    !isDark &&
+    isDesktop === true &&
+    resolvedTheme === "light" &&
     !dismissed &&
     localStorage.getItem(THEME_HINT_KEY) !== "true"
 
   useEffect(() => {
-    if (!mounted || isDark || dismissed) return
-
-    if (localStorage.getItem(THEME_HINT_KEY) === "true") return
+    if (!showHint) return
 
     const timer = window.setTimeout(() => {
       localStorage.setItem(THEME_HINT_KEY, "true")
@@ -38,9 +42,9 @@ export function ThemeToggle() {
     }, 5000)
 
     return () => window.clearTimeout(timer)
-  }, [mounted, isDark, dismissed])
+  }, [showHint])
 
-  if (!mounted) {
+  if (isDesktop === null) {
     return (
       <Button variant="ghost" size="icon" disabled aria-label="Toggle theme">
         <span className="size-4" aria-hidden="true" />

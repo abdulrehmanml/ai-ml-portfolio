@@ -33,7 +33,7 @@ export default function AboutPage() {
           className="pt-26 sm:pt-32 lg:pt-24 xl:pt-28 2xl:pt-36"
         >
           <Container>
-            <div className="grid min-w-0 items-center gap-8 min-[560px]:gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+            <div className="grid min-w-0 grid-cols-1 items-center gap-8 min-[560px]:gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
               {/* Introduction */}
               <SlideUp>
                 <div className="min-w-0 max-w-5xl">
@@ -41,7 +41,7 @@ export default function AboutPage() {
                     About Me
                   </p>
 
-                  <h1 className="mt-4 whitespace-nowrap text-[clamp(24px,7.2vw,28px)] font-semibold leading-[1.08] tracking-tight min-[390px]:text-4xl min-[560px]:text-[48px] lg:text-[56px] lg:leading-[1.05]">
+                  <h1 className="mt-4 text-[clamp(24px,7.2vw,28px)] font-semibold leading-[1.08] tracking-tight min-[390px]:text-4xl min-[560px]:text-[48px] lg:text-[56px] lg:leading-[1.05]">
                     I&apos;m Abdul Rehman
                   </h1>
 

@@ -295,9 +295,9 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
               </div>
             </FadeIn>
             {relatedProjects.length > 0 ? (
-              <StaggerContainer className="mx-auto mt-10 flex w-full max-w-6xl flex-wrap justify-center gap-4 px-4 min-[560px]:px-0">
+              <div className="mx-auto mt-10 flex w-full max-w-6xl flex-wrap justify-center gap-4 px-4 min-[560px]:px-0">
                 {relatedProjects.map((project) => (
-                  <StaggerItem
+                  <div
                     key={project.slug}
                     className={[
                       "w-full min-w-0 max-w-105",
@@ -310,9 +310,9 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                     ].join(" ")}
                   >
                     <ProjectCard project={project} showImage={false} />
-                  </StaggerItem>
+                  </div>
                 ))}
-              </StaggerContainer>
+              </div>
             ) : (
               <div className="mt-10 max-w-2xl border-t border-border pt-6">
                 <p className="text-sm leading-6 text-muted-foreground">

@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react"
 import { Container } from "@/components/layout/container"
 import { Section } from "@/components/layout/section"
 import { FadeIn } from "@/components/animations/fade-in"
-import { StaggerContainer, StaggerItem } from "@/components/animations/stagger"
 import { ProjectCard } from "@/components/project-card/project-card"
 import { projects } from "@/data/projects"
 
@@ -49,12 +48,12 @@ export function FeaturedProjects() {
           </FadeIn>
 
           {/* Project grid */}
-          <StaggerContainer className="mx-auto grid w-full max-w-7xl grid-cols-1 justify-items-center gap-x-6 gap-y-7 min-[560px]:gap-x-7 min-[560px]:gap-y-8 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-3">
+          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 justify-items-center gap-x-6 gap-y-7 min-[560px]:gap-x-7 min-[560px]:gap-y-8 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-3">
             {featuredProjects.map((project, index) => {
               const isThirdProject = index === 2
             
               return (
-                <StaggerItem
+                <div
                   key={project.slug}
                   className={[
                     "w-full min-w-0 max-w-[384px]",
@@ -68,10 +67,10 @@ export function FeaturedProjects() {
                     priority={index === 0}
                     compact
                   />
-                </StaggerItem>
+                </div>
               )
             })}
-          </StaggerContainer>
+          </div>
         </div>
       </Container>
     </Section>

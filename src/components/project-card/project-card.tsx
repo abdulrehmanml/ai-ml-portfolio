@@ -6,7 +6,10 @@ import { ArrowRight, FolderCode } from "lucide-react"
 import { motion } from "motion/react"
 
 import { Card } from "@/components/ui/card"
+import { motionDistance, motionDuration, motionEase } from "@/lib/motion"
 import type { Project } from "@/types"
+
+const MotionLink = motion.create(Link)
 
 type ProjectCardProps = {
   project: Project
@@ -22,10 +25,15 @@ export function ProjectCard({
   showImage = true,
 }: ProjectCardProps) {
   return (
-    <Link
+    <MotionLink
       href={project.href}
       aria-label={`View case study: ${project.title}`}
       className="mx-auto block w-full max-w-sm"
+      data-reduced-motion="visible"
+      initial={false}
+      whileInView={{ opacity: [0, 1], y: [motionDistance.enter, 0] }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: motionDuration.enter, ease: motionEase }}
     >
       <motion.div
         whileHover={{ y: -4, scale: 1.01 }}
@@ -110,6 +118,6 @@ export function ProjectCard({
           </div>
         </Card>
       </motion.div>
-    </Link>
+    </MotionLink>
   )
 }

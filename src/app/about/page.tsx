@@ -391,9 +391,9 @@ export default function AboutPage() {
               </div>
             </FadeIn>
 
-            <StaggerContainer className="mx-auto mt-12 grid w-full max-w-7xl grid-cols-1 justify-items-center gap-x-6 gap-y-7 min-[560px]:gap-x-7 min-[560px]:gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mx-auto mt-12 grid w-full max-w-7xl grid-cols-1 justify-items-center gap-x-6 gap-y-7 min-[560px]:gap-x-7 min-[560px]:gap-y-8 md:grid-cols-2 lg:grid-cols-3">
               {selectedProjects.map((project, index) => (
-                <StaggerItem
+                <div
                   key={project.slug}
                   className={`w-full min-w-0 max-w-[384px] ${
                     selectedProjects.length === 3 && index === 2
@@ -402,9 +402,9 @@ export default function AboutPage() {
                   }`}
                 >
                   <ProjectCard project={project} showImage={false} />
-                </StaggerItem>
+                </div>
               ))}
-            </StaggerContainer>
+            </div>
           </Container>
         </Section>
 

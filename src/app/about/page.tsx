@@ -95,7 +95,7 @@ export default function AboutPage() {
 
                   <div className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_12px_32px_-16px_var(--primary)]">
                     <Image
-                      src="/images/abdul-rehman.png"
+                      src="/images/portraits/abdul-rehman-about.png"
                       alt="Abdul Rehman"
                       width={640}
                       height={640}

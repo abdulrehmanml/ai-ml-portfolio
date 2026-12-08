@@ -70,12 +70,12 @@ export function AboutPreview() {
                 />
                 <div className="group relative aspect-portrait overflow-hidden rounded-lg border border-border/70 bg-muted/10">
                   <Image
-                    src="/images/abdul-rehman.png"
+                    src="/images/portraits/abdul-rehman-home.png"
                     alt="Abdul Rehman"
                     fill
                     loading="eager"
-                    sizes="(min-width: 1280px) 210px, 190px"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                    sizes="(min-width: 1280px) 315px, 285px"
+                    className="origin-top scale-150 object-cover object-top transition-transform duration-500 group-hover:scale-[1.53]"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/10 via-transparent to-transparent" />
                 </div>

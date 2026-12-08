@@ -126,6 +126,7 @@ function InquiryTopicField({
         key={service?.slug ?? ""}
         id="topic"
         name="topic"
+        autoComplete="off"
         type="text"
         placeholder="e.g., Build an AI support assistant"
         defaultValue={service?.title ?? ""}
@@ -236,13 +237,13 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
                 Contact
               </p>
         
-              <h2 className="home-section-heading w-full min-w-0">
-                <span>Have a project?</span>{" "}
-                <span className="text-primary">Let&apos;s make it real</span>
+              <h2 className="section-heading w-full min-w-0">
+                What would you like to{" "}
+                <span className="text-primary">predict or automate?</span>
               </h2>
         
-              <p className="mt-3 w-full min-w-0 text-left text-sm leading-6 text-muted-foreground min-[560px]:mt-4 min-[560px]:text-base min-[560px]:leading-7 xl:text-[15px]">
-                Have an idea, project, or problem to solve? Share the details and let&apos;s discuss how I can help.
+              <p className="intro-copy mt-3 min-[560px]:mt-4 w-full min-w-0 text-left">
+                Share a little about the problem you have in mind. We can work through the details together.
               </p>
         
               <div className="mt-6 flex min-w-0 flex-col gap-1 pl-3 min-[560px]:mt-7 min-[560px]:pl-4 lg:pl-6 2xl:pl-8">
@@ -310,6 +311,7 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
                       <input
                         id="name"
                         name="name"
+                        autoComplete="name"
                         type="text"
                         placeholder="Your name"
                         required
@@ -333,6 +335,7 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
                       <input
                         id="email"
                         name="email"
+                        autoComplete="email"
                         type="email"
                         placeholder="you@example.com"
                         required
@@ -366,6 +369,7 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
                     <textarea
                       id="message"
                       name="message"
+                      autoComplete="off"
                       rows={5}
                       placeholder="Tell me about the project..."
                       required

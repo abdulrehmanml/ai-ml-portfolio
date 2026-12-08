@@ -27,7 +27,7 @@ export function ProjectCard({
   return (
     <MotionLink
       href={project.href}
-      aria-label={`View case study: ${project.title}`}
+      aria-label={`View Case Study: ${project.title}`}
       className="mx-auto block w-full max-w-sm"
       data-reduced-motion="visible"
       initial={false}
@@ -108,7 +108,7 @@ export function ProjectCard({
 
             <div className="mt-5">
               <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors duration-200 group-hover:text-primary">
-                View Project
+                View Case Study
                 <ArrowRight
                   className="size-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"

@@ -5,25 +5,20 @@ export function Footer() {
   return (
     <footer className="border-t border-border/70">
       <Container>
-        <div className="flex flex-col gap-4 pt-4">
-          {/* Brand */}
-          <div className="flex max-w-md flex-col gap-2">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 py-6">
+          <div className="flex min-w-0 flex-col items-start gap-1">
             <Link
               href="/"
-              className="text-base font-semibold tracking-tight transition-colors hover:text-primary"
+              className="rounded-sm text-base font-semibold tracking-tight transition-colors hover:text-primary"
             >
               Abdul Rehman
             </Link>
 
             <p className="text-sm leading-6 text-muted-foreground">
-              Turning data and models into practical, deployable solutions.
+              Applied AI Developer working with predictive models, LLMs, and document assistants.
             </p>
           </div>
-        </div>
-
-        {/* Bottom row */}
-        <div className="mt-3 border-t border-border/60 py-4">
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs leading-5 text-muted-foreground">
             © {new Date().getFullYear()} Abdul Rehman. All rights reserved.
           </p>
         </div>

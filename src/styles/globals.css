@@ -110,8 +110,16 @@
   --radius-card: var(--radius-surface);
 }
 
-@utility home-section-heading {
-  @apply text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px];
+@utility page-heading {
+  @apply wrap-anywhere text-[1.875rem] font-semibold leading-[1.08] tracking-tight min-[390px]:text-[2rem] min-[560px]:text-[2.5rem] md:text-5xl xl:text-[clamp(3rem,4vw,3.75rem)] 2xl:text-6xl;
+}
+
+@utility section-heading {
+  @apply wrap-anywhere text-[1.75rem] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[2.625rem] xl:text-[clamp(2.625rem,3vw,2.75rem)] 2xl:text-5xl;
+}
+
+@utility intro-copy {
+  @apply wrap-anywhere text-sm leading-6 text-muted-foreground min-[560px]:text-base min-[560px]:leading-7;
 }
 
 * {

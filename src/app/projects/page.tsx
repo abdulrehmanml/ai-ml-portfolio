@@ -13,9 +13,10 @@ import { projects } from "@/data/projects"
 import { SectionDivider } from "@/components/ui/section-divider"
 
 export const metadata: Metadata = {
-  title: "Projects",
+  alternates: { canonical: "/projects" },
+  title: "Machine Learning & Generative AI Projects",
   description:
-    "A collection of practical machine learning, NLP, generative AI, and data analysis projects.",
+    "Explore customer churn prediction, sentiment analysis, and a RAG agronomy assistant, with demos, source code, and case studies.",
 }
 
 export default function ProjectsPage() {
@@ -58,12 +59,13 @@ export default function ProjectsPage() {
               </FadeIn>
 
               <SlideUp>
-                <h1 className="mt-5 w-full text-4xl font-semibold leading-[1.05] tracking-tight min-[560px]:text-[48px] lg:text-[60px]">
-                  Practical projects across{" "}
-                  <span className="text-primary">
-                    AI, machine learning, and data
-                  </span>
+                <h1 className="page-heading mt-5 w-full text-primary">
+                  Machine Learning &amp; Generative AI Projects
                 </h1>
+                <p className="intro-copy mt-4">
+                  Try a prediction or language application, explore a sales analysis,
+                  or review an AWS infrastructure project.
+                </p>
               </SlideUp>
             </div>
           </Container>
@@ -81,9 +83,8 @@ export default function ProjectsPage() {
                   All Projects
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
-                  Projects built from{" "}
-                  <span className="text-primary">problem to solution</span>
+                <h2 className="mt-4 w-full min-w-0 section-heading text-primary">
+                  Case Studies
                 </h2>
               </div>
             </FadeIn>

@@ -29,11 +29,11 @@ export default function UnderConstruction() {
                     Under Construction
                   </p>
 
-                  <h1 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                  <h1 className="mt-4 w-full min-w-0 section-heading">
                     This section is being prepared.
                   </h1>
 
-                  <p className="mt-4 w-full max-w-xl text-sm leading-6 text-muted-foreground min-[560px]:max-w-3xl min-[560px]:text-base lg:max-w-3xl lg:text-[15px]">
+                  <p className="intro-copy mt-4 w-full max-w-xl min-[560px]:max-w-3xl lg:max-w-3xl">
                     This section of the portfolio is not available yet. Please check back soon for the completed experience.
                   </p>
 

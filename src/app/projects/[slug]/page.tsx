@@ -28,8 +28,9 @@ export async function generateMetadata({
   }
 
   return {
-    title: project.title,
-    description: project.description,
+    alternates: { canonical: project.href },
+    title: project.searchTitle ?? project.title,
+    description: project.searchDescription,
   }
 }
 

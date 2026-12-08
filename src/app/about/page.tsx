@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { shareMetadata } from "@/lib/share-previews"
 import Image from "next/image"
 
 import { FadeIn } from "@/components/animations/fade-in"
@@ -16,6 +17,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 export const metadata: Metadata = {
+  ...shareMetadata("/about"),
   alternates: { canonical: "/about" },
   title: { absolute: "About Abdul Rehman | Applied AI Developer" },
   description:

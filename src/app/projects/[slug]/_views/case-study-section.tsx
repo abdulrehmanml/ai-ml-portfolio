@@ -29,11 +29,11 @@ export function CaseStudySection({ id, label, heading, accent, entries }: CaseSt
         <StaggerContainer className="mx-auto mt-10 grid w-full max-w-2xl grid-cols-1 gap-10 min-[560px]:px-6 lg:max-w-none lg:grid-cols-2 lg:gap-16 lg:px-8">
           {entries.map((entry, index) => (
             <StaggerItem key={entry.label} className="min-w-0">
-              <article className="h-full border-t-2 border-border/80 px-4 pt-5 transition-colors duration-200 hover:border-primary min-[560px]:px-5 lg:px-6">
+              <article className="group h-full border-t-2 border-border/80 px-4 pt-5 min-[560px]:px-5 lg:px-6">
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-primary">
                   {String(index + 1).padStart(2, "0")} — {entry.label}
                 </p>
-                <h3 className="mt-4 text-2xl font-semibold tracking-tight">{entry.title}</h3>
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight transition-colors duration-200 group-hover:text-primary">{entry.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
                   {entry.body}
                 </p>

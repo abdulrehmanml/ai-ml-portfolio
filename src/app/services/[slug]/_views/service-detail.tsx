@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 
 import { FadeIn } from "@/components/animations/fade-in"
 import { SlideUp } from "@/components/animations/slide-up"
@@ -11,14 +11,14 @@ import { projects } from "@/data/projects"
 import { ProjectCard } from "@/components/project-card/project-card"
 import { StaggerContainer, StaggerItem } from "@/components/animations/stagger"
 import type { Project } from "@/types"
-import type { Service } from "@/data/services"
-import { ContactCtaLink } from "@/components/analytics/cta-link-projects-services"
+import { serviceContactHref, type Service } from "@/data/services"
+import { ContactCard } from "@/components/layout/contact-card"
 
 type ServiceDetailProps = { service: Service }
 
 export function ServiceDetail({ service }: ServiceDetailProps) {
   const Icon = service.icon
-  const contactHref = `/?service=${encodeURIComponent(service.slug)}#contact`
+  const contactHref = serviceContactHref(service.slug)
 
   const longestCapability = service.capabilities.reduce(
     (longest, capability) =>
@@ -37,7 +37,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
       <main className="bg-background">
         {/* Hero */}
         <Section id="service-hero" className="pt-24 min-[390px]:pt-26 min-[560px]:pt-24 lg:pt-28 xl:pt-32 2xl:pt-36">
-          <Container>
+          <Container className="@container/service-hero">
             <FadeIn>
               <div className="pt-0 min-[560px]:pt-10 lg:pt-0">
                 <Link
@@ -53,38 +53,34 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
               </div>
             </FadeIn>
 
-            <div className="mx-auto mt-6 grid w-full max-w-360 min-w-0 grid-cols-1 gap-10 min-[560px]:mt-8 lg:mt-4 lg:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)] lg:items-center lg:gap-x-[clamp(24px,3.5vw,64px)]">
-              <SlideUp>
-                <div className="lg:flex lg:h-full lg:items-center">
-                  <div className="w-full">
-                    <div className="flex items-center gap-4">
-                      <span className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-primary">
-                        {service.number}
-                      </span>
+            <div className="mt-6 grid w-full min-w-0 grid-cols-1 gap-8 min-[560px]:mt-8 lg:mt-4 lg:pt-12 @min-[55rem]/service-hero:grid-cols-[minmax(0,1fr)_clamp(19rem,32%,28rem)] @min-[55rem]/service-hero:items-center">
+              <SlideUp className="min-w-0 text-left">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-primary">
+                    {service.number}
+                  </span>
 
-                      <span
-                        className="h-px w-12 shrink-0 bg-accent/40 dark:bg-primary/70"
-                        aria-hidden="true"
-                      />
+                  <span
+                    className="h-px w-12 shrink-0 bg-accent/40 dark:bg-primary/70"
+                    aria-hidden="true"
+                  />
 
-                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                        Service
-                      </span>
-                    </div>
-
-                    <h1 className="mt-5 w-full min-w-0 text-balance text-[clamp(30px,4vw,60px)] font-semibold leading-[1.08] tracking-tight text-foreground">
-                      {service.title}
-                    </h1>
-
-                    <p className="mt-6 w-full min-w-0 text-left text-sm leading-7 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                      {service.description}
-                    </p>
-                  </div>
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                    {service.specialty}
+                  </span>
                 </div>
+
+                <h1 className="page-heading mt-5 w-full min-w-0 text-primary">
+                  {service.title}
+                </h1>
+
+                <p className="intro-copy mt-6 w-full min-w-0 text-left">
+                  {service.description}
+                </p>
               </SlideUp>
 
               <FadeIn>
-                <div className="mx-auto w-full max-w-sm lg:mx-0 lg:ml-auto">
+                <div className="w-full max-w-md @min-[55rem]/service-hero:max-w-none">
                   <div className="project-card-shadow group relative w-full overflow-hidden rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-card hover:shadow-[0_12px_32px_-16px_var(--primary)] min-[560px]:p-7">
                     <div
                       className="pointer-events-none absolute right-0 top-0 h-8 w-8 border-r border-t border-primary/35 transition-all duration-300 group-hover:h-10 group-hover:w-10 group-hover:border-primary/60"
@@ -95,8 +91,8 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                       aria-hidden="true"
                     />
 
-                    <div className="relative flex items-center justify-between">
-                      <div className="flex min-w-0 items-center gap-4">
+                    <div className="relative">
+                      <div className="flex w-full min-w-0 flex-wrap items-center gap-4">
                         <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary transition-all duration-300 group-hover:border-primary/40 group-hover:bg-primary/15 group-hover:shadow-[0_6px_20px_-10px_var(--primary)]">
                           <Icon
                             className="size-5 transition-transform duration-300 group-hover:scale-105"
@@ -104,7 +100,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                           />
                         </div>
 
-                        <p className="min-w-0 flex-1 text-sm font-medium uppercase tracking-[0.09em] text-primary transition-colors duration-300 group-hover:text-primary min-[560px]:text-base">
+                        <p className="min-w-[min(100%,6rem)] flex-1 wrap-anywhere text-sm font-medium uppercase tracking-[0.09em] text-primary transition-colors duration-300 group-hover:text-primary min-[560px]:text-base">
                           {service.title}
                         </p>
                       </div>
@@ -114,17 +110,17 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                       aria-hidden="true"
                     />
                     <p className="mt-4 text-left text-sm leading-6 text-muted-foreground">
-                      {service.shortDescription}
+                      {service.detailCardDescription}
                     </p>
                     <div className="mt-6 border-t border-border pt-4">
-                      <p className="text-center font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground transition-colors duration-300 group-hover:text-muted-foreground">
+                      <p className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground transition-colors duration-300 group-hover:text-muted-foreground">
                         {service.technologies
                           .slice(0, 3)
                           .map((technology, index) => (
-                            <span key={technology}>
+                            <span key={technology} className="min-w-0 wrap-anywhere">
                               {index > 0 && (
                                 <span
-                                  className="mx-2 text-primary"
+                                  className="mr-2 text-primary"
                                   aria-hidden="true"
                                 >
                                   ·
@@ -157,11 +153,8 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                   What I Can Do
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 text-left text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
-                  Practical capabilities for{" "}
-                  <span className="text-primary">
-                    real project requirements
-                  </span>
+                <h2 className="mt-4 w-full min-w-0 text-left section-heading">
+                  What I can <span className="text-primary">help with</span>
                 </h2>
               </div>
             </FadeIn>
@@ -180,7 +173,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                       <span className="font-mono text-xs font-medium text-primary">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="mt-3 text-base font-semibold tracking-tight transition-colors duration-200 group-hover:text-primary">
+                      <h3 className="mt-3 wrap-anywhere text-base font-semibold tracking-tight transition-colors duration-200 group-hover:text-primary">
                         {capability}
                       </h3>
                     </div>
@@ -200,33 +193,25 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
         {/* Process */}
         <Section id="how-i-work">
           <Container>
-            <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(460px,520px)] lg:items-center lg:gap-6 xl:mx-auto xl:w-fit xl:max-w-full xl:grid-cols-[minmax(0,680px)_minmax(0,520px)] xl:gap-10 2xl:grid-cols-[680px_520px] 2xl:gap-8 *:min-w-0">
-              <FadeIn>
-                <div className="flex w-full lg:h-full lg:items-center">
-                  <div className="w-full">
-                    <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
-                      How I Work
-                    </p>
-                    <h2 className="mt-4 w-full min-w-0 text-balance text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
-                      A clear workflow from{" "}
-                      <span className="text-primary">
-                        problem to usable solution
-                      </span>
-                    </h2>
-                  </div>
-                </div>
-              </FadeIn>
-
-              <div className="w-full min-w-0">
-                <StaggerContainer className="mx-auto grid w-fit min-w-0 max-w-full gap-0 xl:mx-0">
+            <div className="@container/workflow w-full">
+              <div className="grid min-w-0 items-start gap-y-8 @min-[46rem]/workflow:grid-cols-2 @min-[46rem]/workflow:gap-x-12 @min-[60rem]/workflow:gap-x-16">
+                <FadeIn>
+                  <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
+                    How I Work
+                  </p>
+                  <h2 className="section-heading mt-4">
+                    How the <span className="text-primary">project works</span>
+                  </h2>
+                </FadeIn>
+                <StaggerContainer className="grid w-fit min-w-0 max-w-full">
                   {service.process.map((step, index) => (
                     <StaggerItem key={step}>
-                      <div className="group relative grid min-w-0 gap-3 px-3 py-5 before:absolute before:inset-x-4 before:top-0 before:border-t-2 before:border-border/80 min-[560px]:before:inset-x-0 min-[560px]:grid-cols-[56px_minmax(0,1fr)] min-[560px]:items-baseline min-[560px]:gap-5">
-                        <span className="px-6 font-mono text-xs font-medium text-primary min-[560px]:pl-8 min-[560px]:pr-0">
+                      <div className="group grid min-w-0 grid-cols-[2ch_minmax(0,1fr)] items-baseline gap-x-3 border-t-2 border-border/80 px-2 py-4">
+                        <span className="font-mono text-xs font-medium text-primary">
                           {String(index + 1).padStart(2, "0")}
                         </span>
 
-                        <p className="min-w-0 px-6 text-sm font-medium leading-6 transition-colors duration-200 group-hover:text-primary min-[560px]:pl-8 min-[560px]:pr-3 min-[560px]:text-base">
+                        <p className="min-w-0 wrap-anywhere text-sm font-medium leading-6 transition-colors duration-200 group-hover:text-primary min-[560px]:text-base">
                           {step}
                         </p>
                       </div>
@@ -253,7 +238,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                   Tools & Technologies
                 </p>
                         
-                <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                <h2 className="mt-4 w-full min-w-0 section-heading">
                   Technologies used{" "}
                   <span className="text-primary">across the workflow</span>
                 </h2>
@@ -289,7 +274,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                   Relevant Work
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 text-left text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                <h2 className="mt-4 w-full min-w-0 text-left section-heading">
                   Related projects{" "}
                   <span className="text-primary">from my portfolio</span>
                 </h2>
@@ -331,40 +316,15 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
         />
 
         {/* CTA */}
-        <Section id="service-cta">
-          <Container>
-            <FadeIn>
-              <div className="project-card-shadow mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-6 rounded-2xl border border-border bg-card p-6 min-[560px]:p-7 lg:w-fit lg:flex-row lg:flex-wrap lg:items-center lg:px-8 lg:py-7 xl:gap-x-8">
-                <div className="min-w-0 max-w-full">
-                  <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
-                    Start a Project
-                  </p>
-
-                  <h2 className="mt-4 w-full min-w-0 wrap-break-word text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
-                    Need help with{" "}
-                    <span className="text-primary">{service.title}?</span>
-                  </h2>
-
-                  <p className="mt-4 w-full max-w-2xl text-left text-sm leading-6 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                    Share the problem, requirements, or project details and we can discuss the right approach.
-                  </p>
-                </div>
-
-                <ContactCtaLink
-                  href={contactHref}
-                  ctaLocation="service_page"
-                  className="group mx-auto inline-flex h-11 w-fit shrink-0 items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:mx-0"
-                >
-                  Get in touch
-                  <ArrowRight
-                    className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </ContactCtaLink>
-              </div>
-            </FadeIn>
-          </Container>
-        </Section>
+        <ContactCard
+          id="service-cta"
+          label="Start a Project"
+          heading="Need help with"
+          highlight={`${service.title}?`}
+          description="Share the problem, requirements, or project details and we can discuss the right approach."
+          href={contactHref}
+          ctaLocation="service_page"
+        />
 
       </main>
 

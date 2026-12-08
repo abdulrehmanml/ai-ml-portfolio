@@ -7,9 +7,17 @@ import { FadeIn } from "@/components/animations/fade-in"
 import { ProjectCard } from "@/components/project-card/project-card"
 import { projects } from "@/data/projects"
 
-export function FeaturedProjects() {
-  const featuredProjects = projects.slice(0, 3)
+const featuredProjectSlugs = [
+  "customer-churn-prediction",
+  "sentiment-analysis",
+  "agrofarm-ai",
+]
 
+const featuredProjects = featuredProjectSlugs.flatMap((slug) =>
+  projects.filter((project) => project.slug === slug),
+)
+
+export function FeaturedProjects() {
   return (
     <Section
       id="featured-work"
@@ -25,21 +33,17 @@ export function FeaturedProjects() {
                   Featured Work
                 </p>
 
-                <h2 className="home-section-heading w-full min-w-0 text-left">
-                  Projects built with{" "}
+                <h2 className="section-heading w-full min-w-0 text-left">
+                  What I’ve built with{" "}
                   <span className="text-primary">
-                    data, machine learning, and AI
+                    machine learning and RAG
                   </span>
                 </h2>
-
-                <p className="mt-3 w-full min-w-0 text-left text-sm leading-6 text-muted-foreground min-[560px]:text-base min-[560px]:leading-7 xl:text-[15px]">
-                  A selection of practical projects spanning machine learning, NLP, generative AI, and data-driven applications.
-                </p>
               </div>
 
               <Link
                 href="/projects"
-                className="group inline-flex h-11 w-fit shrink-0 whitespace-nowrap items-center justify-center gap-2 self-start rounded-[10px] bg-primary px-4 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 active:bg-primary/80 min-[560px]:px-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 xl:self-end"
+                className="group inline-flex min-h-11 w-fit max-w-full shrink-0 items-center justify-center gap-2 self-start rounded-[10px] bg-primary px-4 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 active:bg-primary/80 min-[560px]:px-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 xl:self-end"
               >
                 View all projects
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />

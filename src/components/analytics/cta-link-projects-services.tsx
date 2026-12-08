@@ -6,7 +6,7 @@ import { sendGAEvent } from "@next/third-parties/google"
 
 type ContactCtaLinkProps = {
   href: string
-  ctaLocation: string
+  ctaLocation?: string
   className?: string
   children: ReactNode
 }
@@ -22,6 +22,7 @@ export function ContactCtaLink({
       href={href}
       className={className}
       onClick={() => {
+        if (!ctaLocation) return
         sendGAEvent("event", "contact_cta_click", {
           cta_location: ctaLocation,
         })

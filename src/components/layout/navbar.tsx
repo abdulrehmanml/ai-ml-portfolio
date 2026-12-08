@@ -39,7 +39,7 @@ export function Navbar({ contactHref = "/#contact" }: { contactHref?: string }) 
   const pathname = usePathname()
   const navItems = [
     { label: "Home", href: "/" },
-    { label: "About", href: "/#about" },
+    { label: "About", href: "/about" },
     { label: "Services", href: "/#services" },
     { label: "Projects", href: "/projects" },
     { label: "Contact", href: contactHref },
@@ -141,18 +141,18 @@ export function Navbar({ contactHref = "/#contact" }: { contactHref?: string }) 
   }, [pathname])
 
   useEffect(() => {
-    if (!menuOpen) return
+    const menuButton = menuButtonRef.current
+    if (!menuOpen || !menuButton) return
 
-    const desktopNav = window.matchMedia("(min-width: 48rem)")
-    const closeOnDesktop = (event: MediaQueryListEvent) => {
-      if (event.matches) setMenuOpen(false)
-    }
+    const observer = new ResizeObserver(() => {
+      if (!menuButton.getClientRects().length) setMenuOpen(false)
+    })
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
-    desktopNav.addEventListener("change", closeOnDesktop)
+    observer.observe(menuButton)
 
     return () => {
-      desktopNav.removeEventListener("change", closeOnDesktop)
+      observer.disconnect()
       document.body.style.overflow = previousOverflow
     }
   }, [menuOpen])
@@ -200,7 +200,7 @@ export function Navbar({ contactHref = "/#contact" }: { contactHref?: string }) 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "@container/nav fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled
           ? "border-b border-border bg-background/85 backdrop-blur-xl shadow-[0_1px_0_0_var(--border)]"
           : "bg-transparent",
@@ -232,7 +232,7 @@ export function Navbar({ contactHref = "/#contact" }: { contactHref?: string }) 
                 href={item.href}
                 onClick={(event) => handleSectionClick(event, item.href)}
                 className={cn(
-                  "hidden rounded-md px-3 py-2 text-sm transition-colors duration-200 md:block",
+                  "hidden rounded-md px-3 py-2 text-sm transition-colors duration-200 md:@min-[36rem]/nav:block",
                   isActive
                     ? "bg-primary/5 text-primary"
                     : "text-muted-foreground hover:bg-primary/5 hover:text-foreground",
@@ -246,7 +246,7 @@ export function Navbar({ contactHref = "/#contact" }: { contactHref?: string }) 
           <ThemeToggle />
           <Button
             ref={menuButtonRef}
-            className="md:hidden"
+            className="md:@min-[36rem]/nav:hidden"
             variant="ghost"
             size="icon"
             aria-label={
@@ -265,7 +265,7 @@ export function Navbar({ contactHref = "/#contact" }: { contactHref?: string }) 
         ref={menuRef}
         id="mobile-navigation"
         className={cn(
-          "absolute right-5 top-full z-50 mt-2 max-h-[calc(100dvh-100%-1rem-env(safe-area-inset-bottom))] w-72 max-w-[calc(100vw-2.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-background/95 shadow-lg backdrop-blur-xl md:right-8 md:hidden",
+          "absolute right-5 top-full z-50 mt-2 max-h-[calc(100dvh-100%-1rem-env(safe-area-inset-bottom))] w-72 max-w-[calc(100vw-2.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-background/95 shadow-lg backdrop-blur-xl md:right-8 md:@min-[36rem]/nav:hidden",
           menuOpen ? "block" : "hidden",
         )}
       >

@@ -1,7 +1,7 @@
 import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, ArrowUpRight, MoveRight } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, MoveRight } from "lucide-react"
 import { FadeIn } from "@/components/animations/fade-in"
 import { SlideUp } from "@/components/animations/slide-up"
 import { Container } from "@/components/layout/container"
@@ -10,27 +10,26 @@ import { Navbar } from "@/components/layout/navbar"
 import { Section } from "@/components/layout/section"
 import { StaggerContainer, StaggerItem } from "@/components/animations/stagger"
 import type { Project } from "@/types"
-import { ContactCtaLink } from "@/components/analytics/cta-link-projects-services"
+import { services, serviceContactHref } from "@/data/services"
+import { ContactCard } from "@/components/layout/contact-card"
+import { SectionDivider } from "@/components/ui/section-divider"
+import { CaseStudySection } from "./case-study-section"
 
 type ProjectDetailProps = {
   project: Project
 }
 
 export function ProjectDetail({ project }: ProjectDetailProps) {
+  const inquiryService = services.find(
+    (service) => service.projectInquirySubject && service.projectSlugs.includes(project.slug),
+  )
+  const contactHref = inquiryService ? serviceContactHref(inquiryService.slug) : "/#contact"
   const longestKeyWork = project.keyWork.reduce(
     (longest, item) =>
       item.length > longest.length ? item : longest,
     "",
   )
 
-  const longestProblemSolution = [
-    project.problem,
-    project.solution,
-  ].reduce(
-    (longest, item) =>
-      item.length > longest.length ? item : longest,
-    "",
-  )
 
   const projectLinksHeadingAccent = (
     project.projectLinksDescription ?? "project resources"
@@ -38,7 +37,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
   
   return (
     <>
-      <Navbar />
+      <Navbar contactHref={contactHref} />
 
       <main className="bg-background">
         {/* Project Hero */}
@@ -68,7 +67,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               <SlideUp>
                 <div className="lg:flex lg:h-full lg:items-center">
                   <div className="w-full">
-                    <div className="flex items-center gap-4">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                       <span className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-primary">
                         Project
                       </span>
@@ -83,11 +82,11 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                       </span>
                     </div>
           
-                    <h1 className="mt-5 w-full min-w-0 text-balance text-[clamp(30px,4vw,60px)] font-semibold leading-[1.08] tracking-tight text-foreground">
+                    <h1 className="page-heading mt-5 w-full min-w-0 text-balance text-primary">
                       {project.title}
                     </h1>
           
-                    <p className="mt-6 w-full min-w-0 text-left text-sm leading-7 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
+                    <p className="intro-copy mt-6 w-full min-w-0 text-left">
                       {project.description}
                     </p>
                   </div>
@@ -120,79 +119,40 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           aria-hidden="true"
         />
 
-        {/* Problem & Solution */}
-        <Section id="problem-solution">
-          <Container>
-            <FadeIn>
-              <div className="w-full">
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
-                  Problem & Solution
-                </p>
-
-                <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
-                  From a defined problem{" "}
-                  <span className="text-primary">to a practical solution.</span>
-                </h2>
-              </div>
-            </FadeIn>
-
-            <StaggerContainer className="mx-auto mt-10 grid w-full max-w-2xl grid-cols-1 gap-10 min-[560px]:px-6 lg:max-w-none lg:grid-cols-2 lg:gap-16 lg:px-8">
-              <StaggerItem>
-                <article className="group h-full w-fit max-w-full border-t-2 border-border/80 pt-5 transition-colors duration-200 hover:border-primary">
-                  <div className="px-4 min-[560px]:px-5 lg:px-6">
-                    <span
-                      className="invisible block h-0 overflow-hidden whitespace-nowrap text-sm leading-7 text-muted-foreground min-[560px]:text-base lg:text-[15px]"
-                      aria-hidden="true"
-                    >
-                      {longestProblemSolution}
-                    </span>
-                    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-primary">
-                      01 — Problem
-                    </p>
-
-                    <h3 className="mt-4 text-2xl font-semibold tracking-tight">
-                      What was the objective?
-                    </h3>
-
-                    <p className="mt-4 min-w-0 text-left text-sm leading-7 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                      {project.problem}
-                    </p>
-                  </div>
-                </article>
-              </StaggerItem>
-
-              <StaggerItem>
-                <article className="group h-full w-fit max-w-full border-t-2 border-border/80 pt-5 transition-colors duration-200 hover:border-primary">
-                  <div className="px-4 min-[560px]:px-5 lg:px-6">
-                    <span
-                      className="invisible block h-0 overflow-hidden whitespace-nowrap text-sm leading-7 text-muted-foreground min-[560px]:text-base lg:text-[15px]"
-                      aria-hidden="true"
-                    >
-                      {longestProblemSolution}
-                    </span>
-                    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-primary">
-                      02 — Solution
-                    </p>
-
-                    <h3 className="mt-4 text-2xl font-semibold tracking-tight">
-                      What was built?
-                    </h3>
-
-                    <p className="mt-4 min-w-0 text-left text-sm leading-7 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                      {project.solution}
-                    </p>
-                  </div>
-                </article>
-              </StaggerItem>
-            </StaggerContainer>
-          </Container>
-        </Section>
-
-        {/* Divider */}
-        <div
-          className="mx-auto h-px w-3/4 bg-linear-to-r from-transparent via-accent/35 to-transparent dark:via-[#70C9C2]/70"
-          aria-hidden="true"
+        <CaseStudySection
+          id="problem-solution"
+          label="Problem & Solution"
+          heading="From a defined problem"
+          accent="to a practical solution"
+          entries={[
+            { label: "Problem", title: "What was the objective?", body: project.problem },
+            { label: "Solution", title: "What was built?", body: project.solution },
+          ]}
         />
+
+        <SectionDivider />
+
+        {project.outcome?.verified && (
+          <>
+            <Section id="project-outcome" aria-labelledby="project-outcome-heading">
+              <Container>
+                <FadeIn>
+                  <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
+                    Outcome
+                  </p>
+                  <h2 id="project-outcome-heading" className="section-heading mt-4">
+                    {project.outcome.headline}{" "}
+                    <span className="text-primary">{project.outcome.headlineAccent}</span>
+                  </h2>
+                  <p className="mt-4 text-sm leading-7 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
+                    {project.outcome.summary}
+                  </p>
+                </FadeIn>
+              </Container>
+            </Section>
+            <SectionDivider />
+          </>
+        )}
 
         {/* Approach / Workflow */}
         <Section id="project-workflow">
@@ -203,9 +163,9 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   Approach / Workflow
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                <h2 className="mt-4 w-full min-w-0 section-heading">
                   How the project moves{" "}
-                  <span className="text-primary">from input to outcome.</span>
+                  <span className="text-primary">from input to outcome</span>
                 </h2>
               </div>
             </FadeIn>
@@ -259,9 +219,9 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   Tools & Technologies
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                <h2 className="mt-4 w-full min-w-0 section-heading">
                   Technologies used to{" "}
-                  <span className="text-primary">build the project.</span>
+                  <span className="text-primary">build the project</span>
                 </h2>
               </div>
             </FadeIn>
@@ -294,15 +254,15 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   Key Work
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 max-w-5xl text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                <h2 className="mt-4 w-full min-w-0 max-w-5xl section-heading">
                   What went into{" "}
-                  <span className="text-primary">building the project.</span>
+                  <span className="text-primary">building the project</span>
                 </h2>
               </div>
             </FadeIn>
               <StaggerContainer className="mx-auto mt-10 grid w-fit max-w-full grid-cols-1 justify-items-center gap-x-6 gap-y-7 min-[560px]:grid-cols-2 min-[560px]:gap-x-7 min-[560px]:gap-y-8 lg:grid-cols-4">
                 {project.keyWork.map((item, index) => (
-                  <StaggerItem key={`${item}-${index}`}>
+                  <StaggerItem key={`${item}-${index}`} className="min-w-0 max-w-full">
                     <div className="group mx-auto w-fit max-w-full border-t-2 border-border/80 px-3 pt-5 transition-colors duration-200 hover:border-primary">
                       <span
                         className="invisible block h-0 overflow-hidden whitespace-nowrap text-base font-medium leading-6 tracking-tight"
@@ -315,7 +275,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                         {String(index + 1).padStart(2, "0")}
                       </span>
                 
-                      <h3 className="mt-4 text-base font-medium leading-6 tracking-tight transition-colors duration-200 group-hover:text-primary">
+                      <h3 className="mt-4 wrap-anywhere text-base font-medium leading-6 tracking-tight transition-colors duration-200 group-hover:text-primary">
                         {item}
                       </h3>
                     </div>
@@ -340,9 +300,9 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   Project Preview
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 max-w-5xl text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                <h2 className="mt-4 w-full min-w-0 max-w-5xl section-heading">
                   A closer look{" "}
-                  <span className="text-primary">at {project.previewCaption}.</span>
+                  <span className="text-primary">at {project.previewCaption}</span>
                 </h2>
               </div>
             </FadeIn>
@@ -380,7 +340,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
                   Project Links
                 </p>
-                <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight text-foreground min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                <h2 className="mt-4 w-full min-w-0 section-heading text-foreground">
                   Explore the{" "}
                   <span className="text-primary">
                     {projectLinksHeadingAccent}
@@ -388,7 +348,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                 </h2>
               </div>
             </FadeIn>
-              <StaggerContainer className="mx-0 mt-8 grid w-full max-w-116 grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),12rem))] justify-items-start gap-x-5 gap-y-5 px-4 min-[560px]:px-6">
+              <StaggerContainer className="mx-0 mt-8 grid w-full max-w-116 grid-cols-[repeat(auto-fit,minmax(0,min(100%,12rem)))] justify-items-start gap-x-5 gap-y-5 px-4 min-[560px]:px-6">
                 <StaggerItem className="w-full max-w-48">
                 <a
                   href={project.githubUrl}
@@ -396,7 +356,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   rel="noopener noreferrer"
                   className="group block w-full border-t-2 border-border/80 py-4 pl-3 transition-colors duration-200 hover:border-primary"
                 >
-                  <div className="inline-flex items-center">
+                  <div className="inline-flex max-w-full items-center wrap-anywhere">
                     <div>
                       <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary transition-colors duration-200 group-hover:text-primary">
                         Repository
@@ -422,7 +382,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                     rel="noopener noreferrer"
                     className="group block w-full border-t-2 border-border/80 py-4 pl-3 transition-colors duration-200 hover:border-primary"
                   >
-                    <div className="inline-flex items-center">
+                    <div className="inline-flex max-w-full items-center wrap-anywhere">
                       <div>
                         <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary transition-colors duration-200 group-hover:text-primary">
                           Documentation
@@ -449,7 +409,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                     rel="noopener noreferrer"
                     className="group block w-full border-t-2 border-border/80 py-4 pl-3 transition-colors duration-200 hover:border-primary"
                   >
-                    <div className="inline-flex items-center">
+                    <div className="inline-flex max-w-full items-center wrap-anywhere">
                       <div>
                         <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary transition-colors duration-200 group-hover:text-primary">
                           Live Application
@@ -480,41 +440,15 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         />
 
         {/* Project CTA */}
-        <Section id="project-cta">
-          <Container>
-            <FadeIn>
-              <div className="project-card-shadow mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-6 rounded-2xl border border-border bg-card p-6 min-[560px]:w-fit min-[560px]:max-w-full min-[560px]:p-7 lg:flex-row lg:items-center lg:gap-x-6 xl:gap-x-8 lg:px-8 lg:py-7">
-                <div className="min-w-0 lg:w-fit lg:flex-none">
-                  <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
-                    HAVE A PROJECT?
-                  </p>
-
-                  <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px] 2xl:whitespace-nowrap">
-                    Let&apos;s build{" "}
-                    <span className="text-primary">something useful.</span>
-                  </h2>
-
-                  <p className="mt-4 w-full max-w-2xl text-left text-sm leading-6 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                    Have a problem, dataset, or application idea? Let&apos;s
-                    discuss the right approach.
-                  </p>
-                </div>
-
-                <ContactCtaLink
-                  href="/#contact"
-                  ctaLocation="project_page"
-                  className="group mx-auto inline-flex h-11 w-fit shrink-0 items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:mx-0"
-                >
-                  Get in touch
-                  <ArrowRight
-                    className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </ContactCtaLink>
-              </div>
-            </FadeIn>
-          </Container>
-        </Section>
+        <ContactCard
+          id="project-cta"
+          label="HAVE A PROJECT?"
+          heading={inquiryService ? "Discuss" : "Let's build"}
+          highlight={inquiryService?.projectInquirySubject ?? "something useful"}
+          description="Have a problem, dataset, or application idea? Let's discuss the right approach."
+          ctaLocation="project_page"
+          href={contactHref}
+        />
 
       </main>
 

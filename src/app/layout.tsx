@@ -18,11 +18,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://abdulrehmanmughal.me"),
   title: {
-    default: "Abdul Rehman | AI Engineer",
+    default: "Abdul Rehman | Applied AI Developer",
     template: "%s | Abdul Rehman",
   },
   description:
-    "Explore Abdul Rehman's AI engineering portfolio featuring machine learning, data analysis, NLP, generative AI, and deployed AI applications.",
+    "Explore Abdul Rehman’s predictive models, document assistants, and AI applications built with machine learning, LLMs, and retrieval-augmented generation.",
   openGraph: {
     type: "website",
     siteName: "Abdul Rehman Portfolio",

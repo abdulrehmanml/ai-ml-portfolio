@@ -1,7 +1,7 @@
 import {
+  AppWindow,
   BarChart3,
   BrainCircuit,
-  Cloud,
   Sparkles,
   type LucideIcon,
 } from "lucide-react"
@@ -9,26 +9,36 @@ import {
 export type Service = {
   slug: string
   number: string
+  specialty: "Machine Learning Solutions" | "Generative AI Solutions"
   title: string
   icon: LucideIcon
   shortDescription: string
+  detailCardDescription: string
   description: string
   capabilities: string[]
   process: string[]
   technologies: string[]
   projectSlugs: string[]
+  projectInquirySubject?: string
+}
+
+export function serviceContactHref(slug: string) {
+  return `/?service=${encodeURIComponent(slug)}#contact`
 }
 
 export const services: Service[] = [
   {
     slug: "machine-learning",
     number: "01",
-    title: "Machine Learning",
+    specialty: "Machine Learning Solutions",
+    title: "Predictive Models & Classification",
     icon: BrainCircuit,
+    detailCardDescription:
+      "If your records show how past cases turned out, a model can use those examples to estimate a value or assign a category to a new case.",
     shortDescription:
-      "Build predictive models for practical classification and regression problems.",
+      "I train and evaluate models on historical data to answer questions such as which customers are likely to leave or which category a record belongs to.",
     description:
-      "Build and evaluate machine learning solutions that turn structured data into practical predictions and decision-support applications.",
+      "You receive sample predictions and an evaluation summary showing how the model performs on records held back from training and where it makes mistakes.",
     capabilities: [
       "Classification and regression",
       "Data preprocessing",
@@ -42,21 +52,25 @@ export const services: Service[] = [
       "Understand the problem",
       "Prepare and explore the data",
       "Build and evaluate models",
-      "Prepare the solution for deployment",
+      "Review model performance and try sample predictions",
     ],
     technologies: ["Python", "Pandas", "NumPy", "Scikit-learn", "Joblib"],
     projectSlugs: ["customer-churn-prediction", "sentiment-analysis"],
+    projectInquirySubject: "a prediction project",
   },
 
   {
     slug: "data-analysis-visualization",
     number: "02",
-    title: "Data Analysis & Visualization",
+    specialty: "Machine Learning Solutions",
+    title: "Data Preparation & Analysis",
     icon: BarChart3,
+    detailCardDescription:
+      "When two reports disagree, I trace the figures back to the underlying records and check for duplicates, missing entries, and inconsistent categories.",
     shortDescription:
-      "Turn raw datasets into clear insights through analysis and visualization.",
+      "I clean and explore data, check which patterns are useful, and identify what the available records can support before modeling begins.",
     description:
-      "Clean, explore, analyze, and visualize structured data to identify patterns, trends, and useful business insights.",
+      "You receive a cleaned dataset and a findings summary with charts that explain the main patterns, missing values, and gaps in the records.",
     capabilities: [
       "Data cleaning",
       "Missing-value handling",
@@ -81,17 +95,21 @@ export const services: Service[] = [
       "Jupyter",
     ],
     projectSlugs: ["ecommerce-sales-profitability-analysis"],
+    projectInquirySubject: "a data analysis project",
   },
 
   {
     slug: "generative-ai-rag",
     number: "03",
-    title: "Generative AI & RAG",
+    specialty: "Generative AI Solutions",
+    title: "Document Assistants & RAG",
     icon: Sparkles,
+    detailCardDescription:
+      "When an answer is buried in a manual, a reader can ask a question in everyday language. The assistant finds the relevant passage and explains it.",
     shortDescription:
-      "Build knowledge-based AI applications using retrieval and generative AI.",
+      "I build assistants that search the documents for relevant passages and use them to answer questions about policies, products, or procedures.",
     description:
-      "Develop domain-focused AI applications that retrieve relevant information and use generative models to produce context-aware responses.",
+      "You receive a document assistant built with retrieval-augmented generation (RAG). I test it with sample questions and check its answers against the source passages.",
     capabilities: [
       "RAG workflows",
       "Knowledge-base applications",
@@ -105,49 +123,39 @@ export const services: Service[] = [
       "Prepare the knowledge source",
       "Build the retrieval workflow",
       "Connect the generative model",
-      "Deliver the AI application",
+      "Check sample answers against the source passages",
     ],
     technologies: ["Python", "Gemini", "ChromaDB", "RAG", "Streamlit"],
     projectSlugs: ["agrofarm-ai"],
+    projectInquirySubject: "a document assistant",
   },
 
   {
     slug: "deployment-ml-apis",
     number: "04",
-    title: "Deployment & ML APIs",
-    icon: Cloud,
+    specialty: "Generative AI Solutions",
+    title: "LLM Integration & AI Applications",
+    icon: AppWindow,
+    detailCardDescription:
+      "If you regularly turn meeting notes into summaries or action items, I can build that step into an application with a consistent output format.",
     shortDescription:
-      "Turn machine learning solutions into usable applications and API workflows.",
+      "I build applications that use a language model for a specific task, such as drafting a support reply from a customer’s message.",
     description:
-      "Move trained machine learning solutions from notebooks into usable applications through model serialization, interfaces, APIs, and deployment workflows.",
+      "You receive a working AI application tested with example inputs. You can enter your own examples and review how the model responds.",
     capabilities: [
-      "Model serialization",
-      "ML application integration",
-      "Streamlit applications",
-      "REST API workflows",
-      "Prediction endpoints",
-      "Git and GitHub workflows",
-      "Cloud deployment",
+      "Language model integration",
+      "Prompt design",
+      "Input and output formatting",
+      "Streamlit application interfaces",
+      "Response evaluation",
     ],
     process: [
-      "Prepare the trained model",
-      "Integrate inference logic",
-      "Expose the solution through an interface or API",
-      "Prepare for deployment",
+      "Choose one task",
+      "Define example inputs and expected outputs",
+      "Connect the model",
+      "Test the application together",
     ],
-    technologies: [
-      "Python",
-      "Joblib",
-      "Streamlit",
-      "APIs",
-      "Git",
-      "GitHub",
-      "AWS",
-    ],
-    projectSlugs: [
-      "customer-churn-prediction",
-      "sentiment-analysis",
-      "agrofarm-ai",
-    ],
+    technologies: ["Python", "Gemini", "Streamlit"],
+    projectSlugs: ["agrofarm-ai"],
   },
 ]

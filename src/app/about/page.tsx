@@ -1,8 +1,10 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 
 import { FadeIn } from "@/components/animations/fade-in"
 import { SlideUp } from "@/components/animations/slide-up"
 import { Container } from "@/components/layout/container"
+import { ContactCard } from "@/components/layout/contact-card"
 import { Footer } from "@/components/layout/footer"
 import { Navbar } from "@/components/layout/navbar"
 import { Section } from "@/components/layout/section"
@@ -12,6 +14,13 @@ import { StaggerContainer, StaggerItem } from "@/components/animations/stagger"
 import { SectionDivider } from "@/components/ui/section-divider"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
+  title: { absolute: "About Abdul Rehman | Applied AI Developer" },
+  description:
+    "Meet Abdul Rehman, an Applied AI Developer studying Artificial Intelligence. Explore how he builds and evaluates predictive models and document assistants.",
+}
 
 export default function AboutPage() {
   const selectedProjectSlugs = [
@@ -41,12 +50,14 @@ export default function AboutPage() {
                     About Me
                   </p>
 
-                  <h1 className="mt-4 text-[clamp(24px,7.2vw,28px)] font-semibold leading-[1.08] tracking-tight min-[390px]:text-4xl min-[560px]:text-[48px] lg:text-[56px] lg:leading-[1.05]">
+                  <h1 className="page-heading mt-4">
                     I&apos;m Abdul Rehman
                   </h1>
 
-                  <p className="mt-6 text-left text-sm leading-7 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                    I&apos;m an Artificial Intelligence undergraduate focused on building practical AI/ML solutions that turn data, machine learning, and AI technologies into useful applications. My work spans data analysis, predictive modeling, NLP, generative AI, and the development of interactive machine learning applications.
+                  <p className="intro-copy mt-6 text-left">
+                    I’m an Applied AI Developer studying Artificial Intelligence.
+                    I build predictive models and document assistants, then test
+                    their predictions and answers against real examples.
                   </p>
 
                   <div className="mt-7">
@@ -126,13 +137,15 @@ export default function AboutPage() {
                   My Approach
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 max-w-5xl text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
-                  From problem to{" "}
-                  <span className="text-primary">deployable solution</span>
+                <h2 className="mt-4 w-full min-w-0 max-w-5xl section-heading">
+                  How I build{" "}
+                  <span className="text-primary">and test AI applications</span>
                 </h2>
 
-                <p className="mt-4 w-full text-left text-sm leading-6 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                  I approach AI/ML projects as complete workflows, starting with a clear understanding of the problem and the data, then building and evaluating the right solution before turning it into a practical, usable application.
+                <p className="intro-copy mt-4 w-full text-left">
+                  I start with the decision or task the application needs to
+                  support. That guides the data I use, the approach I take, and
+                  how I check the results.
                 </p>
               </div>
             </FadeIn>
@@ -141,27 +154,27 @@ export default function AboutPage() {
               {[
                 {
                   number: "01",
-                  title: "Problem",
+                  title: "Define the problem",
                   description:
                     "Understand the objective, requirements, constraints, and what the solution needs to achieve.",
                 },
                 {
                   number: "02",
-                  title: "Data",
+                  title: "Prepare the data",
                   description:
-                    "Prepare, explore, clean, and analyze the data before selecting an appropriate modeling approach.",
+                    "Check the quality of the available records or documents and prepare them for modeling or retrieval.",
                 },
                 {
                   number: "03",
-                  title: "Model",
+                  title: "Build and evaluate",
                   description:
-                    "Build and evaluate models using suitable algorithms, metrics, and iterative improvement.",
+                    "Compare predictions with known outcomes or check an assistant’s answers against its source documents.",
                 },
                 {
                   number: "04",
-                  title: "Deployment",
+                  title: "Test the application",
                   description:
-                    "Turn the final solution into a usable application through APIs, interfaces, and deployment workflows.",
+                    "Run realistic examples through the interface and check what happens when inputs are missing or unclear.",
                 },
               ].map((step) => (
                 <StaggerItem key={step.number}>
@@ -194,15 +207,16 @@ export default function AboutPage() {
                   Core Expertise
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 max-w-none text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px] 2xl:whitespace-nowrap">
+                <h2 className="mt-4 w-full min-w-0 max-w-none section-heading">
                   Technical capabilities for{" "}
                   <span className="text-primary">
                     building AI/ML solutions
                   </span>
                 </h2>
 
-                <p className="mt-4 w-full text-left text-sm leading-6 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                  I combine data analysis, machine learning, language technologies, and deployment skills to develop solutions across different stages of the AI/ML lifecycle.
+                <p className="intro-copy mt-4 w-full text-left">
+                  My work spans preparing data, training predictive models, and
+                  building applications that answer questions from documents.
                 </p>
               </div>
             </FadeIn>
@@ -218,7 +232,14 @@ export default function AboutPage() {
                 },
                 {
                   number: "02",
-                  title: "Data & Analytics",
+                  title: "Generative AI & RAG",
+                  description:
+                    "Connect language models to document collections so an assistant can retrieve relevant passages and use them to answer questions.",
+                  skills: ["Gemini", "ChromaDB", "RAG"],
+                },
+                {
+                  number: "03",
+                  title: "Data Analysis",
                   description:
                     "Work with structured datasets through preprocessing, exploratory analysis, statistical inspection, and visualization to understand patterns and prepare data for modeling.",
                   skills: [
@@ -229,24 +250,11 @@ export default function AboutPage() {
                   ],
                 },
                 {
-                  number: "03",
-                  title: "AI & NLP",
-                  description:
-                    "Work with text and knowledge-based systems using NLP, feature extraction, retrieval techniques, and generative AI to develop language-focused applications.",
-                  skills: ["NLP", "TF-IDF", "RAG", "Generative AI"],
-                },
-                {
                   number: "04",
-                  title: "Deployment",
+                  title: "AI Applications",
                   description:
-                    "Connect trained models and AI workflows to usable applications through APIs, model serialization, interactive interfaces, and practical deployment workflows.",
-                  skills: [
-                    "Streamlit",
-                    "APIs",
-                    "Joblib",
-                    "Git & GitHub",
-                    "AWS",
-                  ],
+                    "Build interfaces where people can enter data, run a prediction, or ask a document assistant a question.",
+                  skills: ["Streamlit", "Python", "Joblib"],
                 },
               ].map((item) => (
                 <StaggerItem key={item.number} className="min-w-0">
@@ -297,15 +305,15 @@ export default function AboutPage() {
                   Technical Toolkit
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                <h2 className="mt-4 w-full min-w-0 section-heading">
                   Tools I use to build{" "}
                   <span className="text-primary">
-                    and ship AI/ML solutions
+                    and test AI applications
                   </span>
                 </h2>
 
-                <p className="mt-4 w-full text-left text-sm leading-6 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                  A focused set of technologies I use across data preparation, machine learning, AI applications, and deployment.
+                <p className="intro-copy mt-4 w-full text-left">
+                  I use these tools to explore data, train models, retrieve documents, and build application interfaces.
                 </p>
               </div>
             </FadeIn>
@@ -330,11 +338,11 @@ export default function AboutPage() {
                 },
                 {
                   category: "Applications",
-                  tools: ["Streamlit · FastAPI"],
+                  tools: ["Streamlit"],
                 },
                 {
-                  category: "Development & Cloud",
-                  tools: ["Git · GitHub · VS Code · AWS"],
+                  category: "Development",
+                  tools: ["Git · GitHub · VS Code"],
                 },
               ].map((item) => (
                 <StaggerItem key={item.category}>
@@ -378,14 +386,14 @@ export default function AboutPage() {
                   Selected Work
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 max-w-5xl text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                <h2 className="mt-4 w-full min-w-0 max-w-5xl section-heading">
                   Projects that turn{" "}
                   <span className="text-primary">
                     ideas into working solutions
                   </span>
                 </h2>
 
-                <p className="mt-4 w-full text-left text-sm leading-6 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
+                <p className="intro-copy mt-4 w-full text-left">
                   A selection of practical projects covering predictive machine learning, NLP, and retrieval-augmented generative AI applications.
                 </p>
               </div>
@@ -421,19 +429,19 @@ export default function AboutPage() {
                     Current Focus
                   </p>
 
-                  <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
+                  <h2 className="mt-4 w-full min-w-0 section-heading">
                     Expanding from models to{" "}
                     <span className="text-primary">production AI systems</span>
                   </h2>
 
-                  <p className="mt-4 text-left text-sm leading-6 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                    Currently strengthening my skills in production machine learning, AI applications, APIs, cloud deployment, and agentic systems.
+                  <p className="intro-copy mt-4 text-left">
+                    I’m learning to build APIs with FastAPI and deploy AI applications on AWS. I’m also exploring model monitoring and agentic systems.
                   </p>
                 </div>
               </FadeIn>
 
               <div className="mx-auto w-fit max-w-full px-4">
-                <StaggerContainer className="grid w-fit grid-cols-1 min-[560px]:grid-cols-2 min-[560px]:gap-x-10">
+                <StaggerContainer className="grid w-fit max-w-full grid-cols-1 min-[560px]:grid-cols-2 min-[560px]:gap-x-10">
                   {[
                     "Production ML",
                     "AI Applications",
@@ -448,7 +456,7 @@ export default function AboutPage() {
                           {String(index + 1).padStart(2, "0")}
                         </span>
 
-                        <span className="shrink-0 whitespace-nowrap text-sm font-medium transition-colors duration-200 group-hover:text-primary">
+                        <span className="min-w-0 wrap-anywhere text-sm font-medium transition-colors duration-200 group-hover:text-primary">
                           {focus}
                         </span>
                       </div>
@@ -464,41 +472,13 @@ export default function AboutPage() {
         <SectionDivider />
 
         {/* CTA */}
-        <Section id="about-cta">
-          <Container>
-            <FadeIn>
-              <div className="project-card-shadow mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-6 rounded-2xl border border-border bg-card p-6 min-[560px]:p-7 lg:w-fit lg:flex-row lg:items-center lg:gap-x-6 xl:gap-x-8 lg:px-8 lg:py-7">
-                <div className="min-w-0">
-                  <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
-                    Let&apos;s Work Together
-                  </p>
-
-                  <h2 className="mt-4 w-full min-w-0 text-[28px] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[42px] xl:text-[clamp(36px,3vw,44px)] 2xl:text-[48px]">
-                    Have a project?{" "}
-                    <span className="text-primary">
-                      Let&apos;s make it real
-                    </span>
-                  </h2>
-
-                  <p className="mt-4 w-full max-w-2xl text-left text-sm leading-6 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
-                    Have a project in mind or looking for an AI/ML solution? Let&apos;s discuss the problem, explore the right approach, and see how I can help.
-                  </p>
-                </div>
-
-                <Link
-                  href="/#contact"
-                  className="group mx-auto inline-flex h-11 w-fit shrink-0 items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:mx-0"
-                >
-                  Get in touch
-                  <ArrowRight
-                    className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-            </FadeIn>
-          </Container>
-        </Section>
+        <ContactCard
+          id="about-cta"
+          label="Let's Work Together"
+          heading="Have a project?"
+          highlight="Let's make it real"
+          description="Have a project in mind or looking for an AI/ML solution? Let's discuss the problem, explore the right approach, and see how I can help."
+        />
 
       </main>
 

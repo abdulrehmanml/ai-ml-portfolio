@@ -4,6 +4,8 @@ export const projects: Project[] = [
   {
     slug: "customer-churn-prediction",
     title: "Customer Churn Prediction",
+    searchDescription:
+      "Try a Streamlit app that estimates customer churn risk from contract, service, and billing details. Explore how the classification models were trained and evaluated.",
     previewCaption: "the customer churn prediction form",
     category: "Machine Learning",
     description:
@@ -12,6 +14,13 @@ export const projects: Project[] = [
       "The goal was to identify customers at risk of churning from customer, service, contract, and billing information.",
     solution:
       "Built a machine learning application that preprocesses the data, trains and evaluates classification models, and delivers churn predictions through Streamlit.",
+    outcome: {
+      verified: true,
+      headline: "The model flagged",
+      headlineAccent: "210 of 281 customers who left",
+      summary:
+        "On the held-out test set, the model identified about three quarters of the customers who churned. At the same risk threshold, it also flagged 176 customers who stayed.",
+    },
     workflow: [
       "Data Preprocessing",
       "Feature Engineering",
@@ -48,6 +57,8 @@ export const projects: Project[] = [
   {
     slug: "sentiment-analysis",
     title: "Sentiment Analysis App",
+    searchDescription:
+      "Try a Streamlit app that classifies text as positive, negative, or neutral using TF-IDF and machine learning.",
     previewCaption: "the sentiment analysis form",
     category: "NLP",
     description:
@@ -56,6 +67,13 @@ export const projects: Project[] = [
       "The goal was to classify social-media text into positive, negative, and neutral sentiment for clearer understanding of text feedback.",
     solution:
       "Built a three-class NLP application that preprocesses text, extracts TF-IDF features, evaluates classification models, and delivers predictions through Streamlit.",
+    outcome: {
+      verified: true,
+      headline: "84% accuracy on",
+      headlineAccent: "unseen social-media text",
+      summary:
+        "On a separate labeled dataset, the classifier assigned the correct positive, neutral, or negative label to 84.18% of examples.",
+    },
     workflow: [
       "Text Preprocessing",
       "TF-IDF",
@@ -83,14 +101,24 @@ export const projects: Project[] = [
   {
     slug: "agrofarm-ai",
     title: "AgroFarm AI",
+    searchTitle: "AgroFarm AI – RAG Agronomy Assistant",
+    searchDescription:
+      "See how AgroFarm AI uses Gemini and ChromaDB to retrieve agricultural information and answer crop questions in a Streamlit app.",
     previewCaption: "the crop and field advice interface",
     category: "Generative AI",
     description:
-      "A RAG-based agriculture advisor that retrieves relevant knowledge and generates context-aware responses through a Streamlit application.",
+      "AgroFarm AI is a RAG document assistant for agronomy. It searches agricultural reference material to answer crop and field questions.",
     problem:
       "The goal was to provide agricultural guidance using relevant domain knowledge while keeping responses specific to the user's context.",
     solution:
-      "Built a RAG-based agronomy assistant that retrieves relevant knowledge and generates context-aware responses through a Streamlit application.",
+      "Built a Streamlit interface that retrieves passages with ChromaDB and passes them to Gemini alongside the user’s question.",
+    outcome: {
+      verified: true,
+      headline: "A decision record for",
+      headlineAccent: "crop recommendations",
+      summary:
+        "Growers can accept or reject a field recommendation. The app saves each decision in a log they can review later.",
+    },
     workflow: [
       "Knowledge Preparation",
       "Information Retrieval",
@@ -119,6 +147,8 @@ export const projects: Project[] = [
   {
     slug: "ecommerce-sales-profitability-analysis",
     title: "E-Commerce Sales & Profitability Analysis",
+    searchDescription:
+      "Explore how sales and profit vary by product, region, and discount in an e-commerce dataset. See the Python analysis, charts, and findings in the project report.",
     previewCaption: "the sales and profitability dashboard",
     category: "Data Analysis",
     description:
@@ -127,6 +157,13 @@ export const projects: Project[] = [
       "The goal was to understand sales and profitability patterns across products, customers, regions, and discounts to support clearer business decisions.",
     solution:
       "Built a data analysis workflow that cleans and transforms transaction data, performs exploratory analysis, visualizes patterns, and derives business insights.",
+    outcome: {
+      verified: true,
+      headline: "Philadelphia and Houston",
+      headlineAccent: "recorded losses despite high sales",
+      summary:
+        "Across the dataset, the overall profit margin was 12.56%. Comparing profit by city revealed that both Philadelphia and Houston lost money over the period analyzed.",
+    },
     workflow: [
       "Data Understanding",
       "Data Quality Assessment",
@@ -165,14 +202,23 @@ export const projects: Project[] = [
   {
     slug: "aws-secure-web-hosting-infrastructure",
     title: "AWS Secure Web Hosting Infrastructure",
+    searchDescription:
+      "See how an Nginx site on Amazon EC2 accesses private S3 storage through an IAM role. Explore the architecture diagram and setup documentation.",
     previewCaption: "the EC2 and S3 architecture diagram",
     category: "Cloud Computing",
     description:
-      "A hands-on AWS infrastructure project covering secure web hosting, identity and access management, private storage, backup, cost monitoring, and network troubleshooting.",
+      "A hands-on AWS infrastructure project covering EC2 hosting, IAM permissions, and private S3 storage.",
     problem:
       "The goal was to build a small-business cloud infrastructure combining secure web hosting, storage, access control, backup, and basic cost management.",
     solution:
       "Built and configured an AWS environment using EC2, Nginx, IAM, Security Groups, S3, and an EC2 IAM role for secure infrastructure and storage workflows.",
+    outcome: {
+      verified: true,
+      headline: "Private storage behind",
+      headlineAccent: "a public web server",
+      summary:
+        "The architecture diagram shows two access paths. Visitors reach Nginx on EC2, while the instance uses temporary credentials from its IAM role to access the private S3 bucket.",
+    },
     workflow: [
       "IAM & Access Control",
       "EC2 & Security Groups",

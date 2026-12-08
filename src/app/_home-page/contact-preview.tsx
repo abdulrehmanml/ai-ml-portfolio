@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
-import { Suspense, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react"
+import { Suspense, useState, useSyncExternalStore, type FormEvent } from "react"
 import { ArrowUpRight, Mail, Send } from "lucide-react"
 import { SiGithub } from "@icons-pack/react-simple-icons"
 import { cn } from "@/lib/utils"
@@ -78,45 +78,21 @@ function FieldError({
 
 const subscribeToHydration = () => () => {}
 
-function ContactForm({
-  children,
-  onSubmit,
-}: {
-  children: ReactNode
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void
-}) {
-  const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false)
-
-  if (!hydrated) {
-    return (
-      <p className="text-sm leading-6">
-        Send your project details to{" "}
-        <a className="wrap-anywhere font-medium text-primary underline" href={contactEmailHref}>
-          {contactEmail}
-        </a>.
-      </p>
-    )
-  }
-
-  return <form method="post" onSubmit={onSubmit} noValidate>{children}</form>
-}
-
 type ServiceTopic = Pick<Service, "slug" | "title">
 
-function InquiryTopicField({
-  serviceTopics,
-  isSubmitting,
-  errors,
-  onEdit,
-}: {
-  serviceTopics: ServiceTopic[]
+type TopicFieldProps = {
   isSubmitting: boolean
   errors: ContactErrors
-  onEdit: (value: string) => void
-}) {
+  onEdit?: (value: string) => void
+}
+
+function PrefilledTopicField({ serviceTopics, ...props }: TopicFieldProps & { serviceTopics: ServiceTopic[] }) {
   const slug = useSearchParams().get("service")
   const service = serviceTopics.find((item) => item.slug === slug)
+  return <InquiryTopicField {...props} service={service} />
+}
 
+function InquiryTopicField({ service, isSubmitting, errors, onEdit }: TopicFieldProps & { service?: ServiceTopic }) {
   return (
     <div className="grid w-full min-w-0 gap-2">
       <label htmlFor="topic" className="text-sm font-medium text-foreground">
@@ -132,7 +108,7 @@ function InquiryTopicField({
         defaultValue={service?.title ?? ""}
         maxLength={contactLimits.topic}
         readOnly={isSubmitting}
-        onChange={(event) => onEdit(event.currentTarget.value)}
+        onChange={(event) => onEdit?.(event.currentTarget.value)}
         aria-invalid={Boolean(errors.topic)}
         aria-describedby={errors.topic ? "topic-error" : undefined}
         className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/60 focus:ring-2 focus:ring-primary/10"
@@ -143,6 +119,7 @@ function InquiryTopicField({
 }
 
 export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[] }) {
+  const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [status, setStatus] = useState<"success" | "delivery-error" | null>(null)
   const [errors, setErrors] = useState<ContactErrors>({})
@@ -168,7 +145,7 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    if (isSubmitting) return
+    if (!hydrated || isSubmitting) return
 
     const form = event.currentTarget
     const formData = new FormData(form)
@@ -286,7 +263,7 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
           {/* Contact form */}
           <SlideUp>
             <div className="mx-auto w-full min-w-0 max-w-md rounded-xl border border-border/70 bg-card/40 p-4 min-[390px]:p-5 min-[560px]:p-6 lg:mx-0 xl:max-w-xl 2xl:max-w-2xl">
-              <ContactForm onSubmit={handleSubmit}>
+              <form method="post" onSubmit={handleSubmit} noValidate>
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="website">Website</label>
                   <input
@@ -349,8 +326,8 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
                     </div>
                   </div>
               
-                  <Suspense fallback={null}>
-                    <InquiryTopicField
+                  <Suspense fallback={<InquiryTopicField isSubmitting={false} errors={{}} />}>
+                    <PrefilledTopicField
                       serviceTopics={serviceTopics}
                       isSubmitting={isSubmitting}
                       errors={errors}
@@ -388,12 +365,20 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
                   <div>
                     <button
                       type="submit"
-                      disabled={isSubmitting}
+                      disabled={!hydrated || isSubmitting}
                       className="inline-flex h-11 w-fit items-center justify-center gap-2 rounded-[10px] bg-primary px-4 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 active:bg-primary/80 min-[560px]:px-5 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       {isSubmitting ? "Sending..." : "Send Message"}
                       <Send className="size-4" aria-hidden="true" />
                     </button>
+                    {!hydrated && (
+                      <p className="mt-4 text-sm leading-6">
+                        To send without JavaScript, email your project details to{" "}
+                        <a className="wrap-anywhere font-medium text-primary underline" href={contactEmailHref}>
+                          {contactEmail}
+                        </a>.
+                      </p>
+                    )}
                     <div role="status" aria-atomic="true" className="text-sm">
                       {status === "success" && (
                         <p className="mt-4 text-green-700 dark:text-green-400">
@@ -411,7 +396,7 @@ export function ContactPreview({ serviceTopics }: { serviceTopics: ServiceTopic[
                     </div>
                   </div>
                 </div>
-              </ContactForm>
+              </form>
             </div>
           </SlideUp>
         </div>

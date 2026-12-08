@@ -38,10 +38,10 @@ export default function NotFound() {
                     incorrect.
                   </p>
 
-                  <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 min-[390px]:flex-row min-[390px]:items-center">
+                  <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 min-[390px]:flex-row min-[390px]:flex-wrap">
                     <Link
                       href="/"
-                      className="group inline-flex h-11 w-full min-[390px]:w-fit max-w-full items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="group inline-flex min-h-11 w-fit max-w-full items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-[0_8px_24px_-8px_var(--primary)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <ArrowLeft
                         className="size-4 transition-transform duration-200 group-hover:-translate-x-1"
@@ -52,7 +52,7 @@ export default function NotFound() {
 
                     <Link
                       href="/projects"
-                      className="group inline-flex h-11 w-full min-[390px]:w-fit max-w-full items-center justify-center gap-2 rounded-[10px] border border-border bg-card px-5 text-sm font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:shadow-[0_4px_18px_-10px_var(--primary)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="group inline-flex min-h-11 w-fit max-w-full items-center justify-center gap-2 rounded-[10px] border border-border bg-card px-5 text-sm font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:shadow-[0_4px_18px_-10px_var(--primary)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       View Projects
                       <ArrowRight

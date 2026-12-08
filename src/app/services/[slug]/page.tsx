@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import { ServiceDetail } from "./_views/service-detail"
 import { services } from "@/data/services"
+import { shareMetadata } from "@/lib/share-previews"
 
 type ServiceRouteProps = {
   params: Promise<{
@@ -27,6 +28,7 @@ export async function generateMetadata({
   }
 
   return {
+    ...shareMetadata(`/services/${service.slug}`),
     alternates: { canonical: `/services/${service.slug}` },
     title: service.title,
     description: service.shortDescription,

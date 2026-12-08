@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 
 import { ProjectDetail } from "./_views/project-detail"
 import { projects } from "@/data/projects"
+import { shareMetadata } from "@/lib/share-previews"
 
 type ProjectRouteProps = {
   params: Promise<{
@@ -28,6 +29,7 @@ export async function generateMetadata({
   }
 
   return {
+    ...shareMetadata(project.href),
     alternates: { canonical: project.href },
     title: project.searchTitle ?? project.title,
     description: project.searchDescription,

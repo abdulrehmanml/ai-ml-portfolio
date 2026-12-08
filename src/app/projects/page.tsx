@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { shareMetadata } from "@/lib/share-previews"
 
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
@@ -13,6 +14,7 @@ import { projects } from "@/data/projects"
 import { SectionDivider } from "@/components/ui/section-divider"
 
 export const metadata: Metadata = {
+  ...shareMetadata("/projects"),
   alternates: { canonical: "/projects" },
   title: "Machine Learning & Generative AI Projects",
   description:

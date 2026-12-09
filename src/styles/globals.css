@@ -118,6 +118,12 @@
   @apply wrap-anywhere text-[1.75rem] font-semibold leading-[1.1] tracking-tight min-[390px]:text-3xl min-[560px]:text-4xl md:text-[2.625rem] xl:text-[clamp(2.625rem,3vw,2.75rem)] 2xl:text-5xl;
 }
 
+@utility highlight-headings {
+  & :is(h1, h2, h3, h4, h5, h6):not([data-heading-color]) {
+    color: var(--primary);
+  }
+}
+
 @utility intro-copy {
   @apply wrap-anywhere text-sm leading-6 text-muted-foreground min-[560px]:text-base min-[560px]:leading-7;
 }

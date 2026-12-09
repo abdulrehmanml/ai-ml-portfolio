@@ -13,9 +13,4 @@ export const motionStagger = {
   normal: 0.08,
 } as const
 
-export const motionViewport = {
-  once: true,
-  amount: 0.2,
-} as const
-
 export const motionEase = [0.22, 1, 0.36, 1] as const

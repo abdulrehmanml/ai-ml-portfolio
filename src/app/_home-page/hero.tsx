@@ -83,7 +83,7 @@ export function Hero() {
   return (
     <Section className="relative flex min-h-0 items-center overflow-hidden pt-24 pb-14 min-[390px]:pt-26 min-[560px]:pt-28 min-[560px]:pb-16 sm:pt-28 sm:pb-16 md:pt-32 md:pb-20 lg:pt-24 lg:pb-16 xl:pt-28 xl:pb-20 2xl:pt-32 2xl:pb-24">
       <Container className="@container/hero">
-        <div className="relative mx-auto grid w-full min-w-0 grid-cols-1 items-center gap-6 min-[560px]:gap-8 lg:max-w-225 @[72rem]/hero:max-w-290 @[72rem]/hero:grid-cols-[minmax(0,1fr)_36.25rem] @[72rem]/hero:gap-6 2xl:max-w-330 2xl:gap-10 min-[112.5rem]:max-w-360">
+        <div className="relative grid w-full min-w-0 grid-cols-1 items-center gap-6 min-[560px]:gap-8 @[72rem]/hero:grid-cols-[minmax(0,1fr)_minmax(36.25rem,44%)] @[72rem]/hero:gap-6 2xl:gap-10">
           {/* Main content */}
           <StaggerContainer className="relative z-10 w-full min-w-0 max-w-3xl lg:max-w-none">
             <StaggerItem>
@@ -93,7 +93,7 @@ export function Hero() {
             </StaggerItem>
 
             <StaggerItem>
-              <p className="intro-copy mt-5 w-full text-left min-[560px]:mt-6">
+              <p className="intro-copy mt-5 w-full max-w-2xl text-left min-[560px]:mt-6">
                 I build custom applications that use machine learning and generative AI to solve problems specific to your business.
               </p>
             </StaggerItem>
@@ -131,7 +131,7 @@ export function Hero() {
           </StaggerContainer>
 
           {/* Applied AI workflow */}
-          <div className="relative mx-auto grid w-full max-w-76 items-center justify-items-center @[72rem]/hero:min-h-97.5 @[72rem]/hero:max-w-full @[72rem]/hero:grid-cols-[fit-content(7.5rem)_minmax(0,1fr)_fit-content(7.5rem)] @[72rem]/hero:grid-rows-3 @[72rem]/hero:gap-x-2 @[72rem]/hero:py-2 @[72rem]/hero:scale-[0.9] @[77rem]/hero:scale-100">
+          <div className="relative mx-auto grid w-full max-w-76 items-center justify-items-center @[72rem]/hero:min-h-97.5 @[72rem]/hero:max-w-145 @[72rem]/hero:grid-cols-[fit-content(7.5rem)_minmax(0,1fr)_fit-content(7.5rem)] @[72rem]/hero:grid-rows-3 @[72rem]/hero:gap-x-2 @[72rem]/hero:py-2 @[72rem]/hero:scale-[0.9] @[77rem]/hero:scale-100">
             {/* Ambient glow */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-[28%] hidden rounded-full bg-primary/2 blur-2xl @[72rem]/hero:block" />
 
@@ -144,7 +144,7 @@ export function Hero() {
                 </div>
 
                 <div className="min-w-0 text-left @max-[10rem]/panel:w-min">
-                  <p className="text-base font-semibold leading-tight tracking-tight text-foreground min-[560px]:text-lg">
+                  <p className="text-base font-semibold leading-tight tracking-tight text-primary min-[560px]:text-lg">
                     Applied AI Workflow
                   </p>
 

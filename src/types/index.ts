@@ -1,5 +1,6 @@
 
 export type Project = {
+  inquirySubject?: string
   slug: string
   title: string
   searchTitle?: string

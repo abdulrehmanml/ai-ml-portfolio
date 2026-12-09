@@ -40,7 +40,7 @@ export default function AboutPage() {
     <>
       <Navbar />
 
-      <main className="bg-background">
+      <main className="highlight-headings bg-background">
         <Section
           id="about-introduction"
           className="pt-26 sm:pt-32 lg:pt-24 xl:pt-28 2xl:pt-36"
@@ -186,7 +186,10 @@ export default function AboutPage() {
                     <span className="font-mono text-xs font-medium tracking-[0.12em] text-primary">
                       {step.number}
                     </span>
-                    <h3 className="mt-3 text-lg font-semibold tracking-tight transition-colors duration-200 group-hover:text-primary">
+                    <h3
+                      data-heading-color=""
+                      className="mt-3 text-lg font-semibold tracking-tight transition-colors duration-200 group-hover:text-primary"
+                    >
                       {step.title}
                     </h3>
                     <p className="mt-3 text-left text-sm leading-6 text-muted-foreground">
@@ -272,7 +275,7 @@ export default function AboutPage() {
                         <span className="size-2 rounded-full bg-primary/40 transition-all duration-300 group-hover:scale-125 group-hover:bg-primary" />
                       </div>
 
-                      <h3 className="mt-5 text-xl font-semibold tracking-tight">
+                      <h3 data-heading-color="" className="mt-5 text-xl font-semibold tracking-tight">
                         {item.title}
                       </h3>
 
@@ -478,10 +481,7 @@ export default function AboutPage() {
         {/* CTA */}
         <ContactCard
           id="about-cta"
-          label="Let's Work Together"
-          heading="Have a project?"
-          highlight="Let's make it real"
-          description="Have a project in mind or looking for an AI/ML solution? Let's discuss the problem, explore the right approach, and see how I can help."
+          heading="Have an AI project in mind?"
         />
 
       </main>

@@ -1,7 +1,7 @@
 "use client"
 
-import { motion } from "motion/react"
-import { motionEase } from "@/lib/motion"
+import { motionDistance } from "@/lib/motion"
+import { useEntrance } from "./use-entrance"
 
 type SlideUpProps = {
   children: React.ReactNode
@@ -9,19 +9,11 @@ type SlideUpProps = {
 }
 
 export function SlideUp({ children, className }: SlideUpProps) {
+  const ref = useEntrance<HTMLDivElement>({ distance: motionDistance.enter })
+
   return (
-    <motion.div
-      data-reduced-motion="visible"
-      className={className}
-      initial={false}
-      whileInView={{ opacity: [0, 1], y: [18, 0] }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: 0.6,
-        ease: motionEase,
-      }}
-    >
+    <div ref={ref} data-reduced-motion="visible" className={className}>
       {children}
-    </motion.div>
+    </div>
   )
 }

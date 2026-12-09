@@ -4,9 +4,7 @@ import { MotionConfig } from "motion/react"
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   return (
-    <MotionConfig
-      reducedMotion={process.env.NODE_ENV === "production" ? "user" : "never"}
-    >
+    <MotionConfig reducedMotion="user">
       {children}
     </MotionConfig>
   )

@@ -136,14 +136,14 @@ export function Hero() {
             <div aria-hidden="true" className="pointer-events-none absolute inset-[28%] hidden rounded-full bg-primary/2 blur-2xl @[72rem]/hero:block" />
 
             {/* Central engineering panel */}
-            <div className="@container/panel relative w-full max-w-72 min-w-0 rounded-2xl border border-border bg-card p-[min(1.25rem,8%)] shadow-[0_12px_32px_-20px_var(--primary)] @[72rem]/hero:col-start-2 @[72rem]/hero:row-start-1 @[72rem]/hero:row-span-3">
+            <div className="@container/panel relative w-[calc(100%_-_2rem)] max-w-72 min-w-0 rounded-2xl border border-border bg-card p-[min(1.25rem,8%)] shadow-[0_12px_32px_-20px_var(--primary)] sm:w-full @[72rem]/hero:col-start-2 @[72rem]/hero:row-start-1 @[72rem]/hero:row-span-3">
               {/* Header */}
               <div className="flex flex-wrap items-center justify-center gap-3 @max-[10rem]/panel:flex-col">
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <BrainCircuit className="size-5" aria-hidden="true" />
                 </div>
 
-                <div className="min-w-0 text-left @max-[10rem]/panel:w-min">
+                <div className="min-w-0 text-left @max-[10rem]/panel:text-center">
                   <p className="text-base font-semibold leading-tight tracking-tight text-primary min-[560px]:text-lg">
                     Applied AI Workflow
                   </p>

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import { ProjectDetail } from "./_views/project-detail"
 import { projects } from "@/data/projects"
-import { shareMetadata } from "@/lib/share-previews"
+import { shareMetadata } from "@/app/(open-graph)/metadata"
 
 type ProjectRouteProps = {
   params: Promise<{
@@ -11,11 +11,7 @@ type ProjectRouteProps = {
   }>
 }
 
-export function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }))
-}
+export const dynamic = "force-dynamic"
 
 export async function generateMetadata({
   params,
@@ -29,7 +25,7 @@ export async function generateMetadata({
   }
 
   return {
-    ...shareMetadata(project.href),
+    ...(await shareMetadata(project.href)),
     alternates: { canonical: project.href },
     title: project.searchTitle ?? project.title,
     description: project.searchDescription,

@@ -26,6 +26,8 @@ export function serviceContactHref(slug: string) {
   return `/?service=${encodeURIComponent(slug)}#contact`
 }
 
+export const dataPreparationSlug = "data-analysis-visualization"
+
 export const services: Service[] = [
   {
     slug: "machine-learning",
@@ -60,7 +62,7 @@ export const services: Service[] = [
   },
 
   {
-    slug: "data-analysis-visualization",
+    slug: dataPreparationSlug,
     number: "02",
     specialty: "Machine Learning Solutions",
     title: "Data Preparation & Analysis",

@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { ImageResponse } from "next/og"
-import { shareImageSize, sharePreviews } from "@/lib/share-previews"
+import { shareImageSize, sharePreviews } from "../../previews"
 
 export const dynamic = "force-static"
 
@@ -51,8 +51,7 @@ function ChurnResult() {
   )
 }
 
-async function assetDataUrl(file: string, mime: string) {
-  const bytes = await readFile(path.join(process.cwd(), file))
+function dataUrl(bytes: Buffer, mime: string) {
   return `data:${mime};base64,${bytes.toString("base64")}`
 }
 
@@ -64,7 +63,8 @@ async function renderVisual(visual: (typeof sharePreviews)[number]["visual"]) {
       return <ChurnResult />
     case "portrait":
     case "screenshot": {
-      const src = await assetDataUrl(path.join("public/images", visual.file), "image/png")
+      const bytes = await readFile(path.join(process.cwd(), "public/images", visual.file))
+      const src = dataUrl(bytes, "image/png")
       if (visual.kind === "portrait") {
         return <img src={src} alt="" width={374} height={364} style={{ borderRadius: 24, objectFit: "cover", objectPosition: "center top" }} />
       }
@@ -76,7 +76,8 @@ async function renderVisual(visual: (typeof sharePreviews)[number]["visual"]) {
       )
     }
     case "service": {
-      const icon = await assetDataUrl(`public/images/services/${visual.slug}.svg`, "image/svg+xml")
+      const bytes = await readFile(path.join(process.cwd(), "public/images/services", `${visual.slug}.svg`))
+      const icon = dataUrl(bytes, "image/svg+xml")
       return (
         <div style={{ width: 374, height: 364, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 28, color: blue, background: "#eef2ff", borderRadius: 24 }}>
           <div style={{ display: "flex", padding: 28, borderRadius: 24, background: "white", border: "2px solid #c5cfe5" }}>
@@ -116,7 +117,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ima
 
   const isHome = preview.path === "/"
   const visual = await renderVisual(preview.visual)
-  const mark = await assetDataUrl("src/app/icon.svg", "image/svg+xml")
+  const mark = dataUrl(await readFile(path.join(process.cwd(), "src/app/icon.svg")), "image/svg+xml")
 
   return new ImageResponse(
     (

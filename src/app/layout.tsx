@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { defaultShareMetadata } from "@/app/(open-graph)/metadata"
 import { Geist, Geist_Mono } from "next/font/google"
 import "@/styles/globals.css"
 import { ThemeProvider } from "@/components/layout/theme-provider"
@@ -23,20 +24,7 @@ export const metadata: Metadata = {
   },
   description:
     "Explore Abdul Rehman’s predictive models, document assistants, and AI applications built with machine learning, LLMs, and retrieval-augmented generation.",
-  openGraph: {
-    type: "website",
-    siteName: "Abdul Rehman Portfolio",
-    title: "Abdul Rehman | AI Engineer",
-    description:
-      "Practical AI applications, machine learning projects, and deployment workflows.",
-    locale: "en_PK",
-  },
-  twitter: {
-    card: "summary",
-    title: "Abdul Rehman | AI Engineer",
-    description:
-      "Machine learning, generative AI, and practical AI application development.",
-  },
+  ...defaultShareMetadata,
 }
 
 export default function RootLayout({

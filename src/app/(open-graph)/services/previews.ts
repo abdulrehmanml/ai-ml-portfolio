@@ -1,0 +1,48 @@
+import type { SharePreview } from "../types"
+
+export const servicePreviews: SharePreview[] = [
+  {
+    image: "predictive-models.png",
+    whatsAppAlt: "A brain circuit representing predictive modeling",
+    path: "/services/machine-learning",
+    category: "Service",
+    title: "Predictive Models & Classification | Abdul Rehman",
+    lines: ["Predictive Models", "& Classification"],
+    description: "Predict a value or classify a new record. See sample predictions and how the model performs on held-out data.",
+    alt: "Predictive Models & Classification. A brain circuit illustrates model training and evaluation.",
+    visual: { kind: "service", slug: "machine-learning", caption: "Model evaluation" },
+  },
+  {
+    image: "data-preparation.png",
+    whatsAppAlt: "Blue chart icon for Data Preparation & Analysis",
+    path: "/services/data-analysis-visualization",
+    category: "Service",
+    title: "Data Preparation & Analysis | Abdul Rehman",
+    lines: ["Data Preparation", "& Analysis"],
+    description: "Turn raw records into a clean dataset, with charts that reveal patterns and show where information is missing.",
+    alt: "Data Preparation & Analysis. A bar chart represents exploratory analysis of a cleaned dataset.",
+    visual: { kind: "service", slug: "data-analysis-visualization", caption: "Exploratory analysis" },
+  },
+  {
+    image: "llm-applications.png",
+    whatsAppAlt: "A blue application window for LLM integration",
+    path: "/services/deployment-ml-apis",
+    category: "Service",
+    title: "LLM Integration & AI Applications | Abdul Rehman",
+    lines: ["LLM Integration", "& AI Applications"],
+    description: "Build a language model into a focused application, from drafting support replies to extracting action items from notes.",
+    alt: "LLM Integration & AI Applications. An application window represents a task-specific language model interface.",
+    visual: { kind: "service", slug: "deployment-ml-apis", caption: "Task-specific apps" },
+  },
+  {
+    image: "document-assistants.png",
+    whatsAppAlt: "A magnifying glass over a document",
+    path: "/services/generative-ai-rag",
+    category: "Service",
+    title: "Document Assistants & RAG | Abdul Rehman",
+    lines: ["Document", "Assistants & RAG"],
+    description: "Ask questions about your documents and get answers grounded in relevant passages.",
+    alt: "Document Assistants & RAG by Abdul Rehman. An illustration highlights a source passage in a document.",
+    visual: { kind: "documents" },
+  },
+]

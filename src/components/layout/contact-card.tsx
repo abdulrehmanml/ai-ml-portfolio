@@ -21,12 +21,12 @@ export function ContactCard({
     <Section id={id}>
       <Container>
         <FadeIn>
-          <div className="project-card-shadow mx-auto w-full max-w-188 rounded-2xl border border-border bg-card p-6 md:py-8 2xl:max-w-204">
+          <div className="project-card-shadow mx-auto w-[calc(100%_-_1rem)] max-w-188 rounded-2xl border border-border bg-card p-6 sm:w-full md:py-8 2xl:max-w-204">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
               Have a project?
             </p>
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-6 sm:mt-4">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-6 sm:mt-4">
               <h2
                 data-heading-color=""
                 className="section-heading min-w-0 flex-[1_1_min(100%,13ch)] text-black md:text-4xl xl:text-[2.375rem] 2xl:text-[2.625rem] dark:text-white"

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { shareMetadata } from "@/lib/share-previews"
+import { shareMetadata } from "@/app/(open-graph)/metadata"
 
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
@@ -13,12 +13,14 @@ import { ProjectCard } from "@/components/project-card/project-card"
 import { projects } from "@/data/projects"
 import { SectionDivider } from "@/components/ui/section-divider"
 
-export const metadata: Metadata = {
-  ...shareMetadata("/projects"),
-  alternates: { canonical: "/projects" },
-  title: "Machine Learning & Generative AI Projects",
-  description:
-    "Explore customer churn prediction, sentiment analysis, and a RAG agronomy assistant, with demos, source code, and case studies.",
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    ...(await shareMetadata("/projects")),
+    alternates: { canonical: "/projects" },
+    title: "Machine Learning & Generative AI Projects",
+    description:
+      "Explore customer churn prediction, sentiment analysis, and a RAG agronomy assistant, with demos, source code, and case studies.",
+  }
 }
 
 export default function ProjectsPage() {

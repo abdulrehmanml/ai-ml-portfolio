@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { shareMetadata } from "@/lib/share-previews"
+import { shareMetadata } from "@/app/(open-graph)/metadata"
 import Image from "next/image"
 
 import { FadeIn } from "@/components/animations/fade-in"
@@ -16,12 +16,14 @@ import { SectionDivider } from "@/components/ui/section-divider"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-export const metadata: Metadata = {
-  ...shareMetadata("/about"),
-  alternates: { canonical: "/about" },
-  title: { absolute: "About Abdul Rehman | Applied AI Developer" },
-  description:
-    "Meet Abdul Rehman, an Applied AI Developer studying Artificial Intelligence. Explore how he builds and evaluates predictive models and document assistants.",
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    ...(await shareMetadata("/about")),
+    alternates: { canonical: "/about" },
+    title: { absolute: "About Abdul Rehman | Applied AI Developer" },
+    description:
+      "Meet Abdul Rehman, an Applied AI Developer studying Artificial Intelligence. Explore how he builds and evaluates predictive models and document assistants.",
+  }
 }
 
 export default function AboutPage() {

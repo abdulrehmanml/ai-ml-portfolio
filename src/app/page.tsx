@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
 import HomePage from "./_home-page/home-page"
-import { shareMetadata } from "@/lib/share-previews"
+import { shareMetadata } from "@/app/(open-graph)/metadata"
 
-export const metadata: Metadata = {
-  ...shareMetadata("/"),
-  alternates: { canonical: "/" },
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    ...(await shareMetadata("/")),
+    alternates: { canonical: "/" },
+  }
 }
 
 export default function Home() {

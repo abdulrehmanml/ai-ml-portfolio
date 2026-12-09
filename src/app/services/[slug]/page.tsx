@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 
 import { ServiceDetail } from "./_views/service-detail"
 import { services } from "@/data/services"
-import { shareMetadata } from "@/lib/share-previews"
+import { serviceMetadata } from "@/app/(open-graph)/services/_metadata"
 
 type ServiceRouteProps = {
   params: Promise<{
@@ -11,11 +11,7 @@ type ServiceRouteProps = {
   }>
 }
 
-export function generateStaticParams() {
-  return services.map((service) => ({
-    slug: service.slug,
-  }))
-}
+export const dynamic = "force-dynamic"
 
 export async function generateMetadata({
   params,
@@ -27,12 +23,7 @@ export async function generateMetadata({
     return {}
   }
 
-  return {
-    ...shareMetadata(`/services/${service.slug}`),
-    alternates: { canonical: `/services/${service.slug}` },
-    title: service.title,
-    description: service.shortDescription,
-  }
+  return serviceMetadata(service)
 }
 
 export default async function ServiceRoute({ params }: ServiceRouteProps) {

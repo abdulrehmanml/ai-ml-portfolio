@@ -31,10 +31,6 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
   )
 
 
-  const projectLinksHeadingAccent = (
-    project.projectLinksDescription ?? "project resources"
-  ).replace(/^Explore the\s*/i, "")
-  
   return (
     <>
       <Navbar contactHref={contactHref} />
@@ -122,8 +118,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         <CaseStudySection
           id="problem-solution"
           label="Problem & Solution"
-          heading="From a defined problem"
-          accent="to a practical solution"
+          heading="From a defined problem to a practical solution"
           entries={[
             { label: "Problem", title: "What was the objective?", body: project.problem },
             { label: "Solution", title: "What was built?", body: project.solution },
@@ -136,13 +131,15 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           <>
             <Section id="project-outcome" aria-labelledby="project-outcome-heading">
               <Container>
-                <FadeIn>
+                <FadeIn className="group">
                   <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
                     Outcome
                   </p>
-                  <h2 id="project-outcome-heading" className="section-heading mt-4">
-                    {project.outcome.headline}{" "}
-                    <span className="text-primary">{project.outcome.headlineAccent}</span>
+                  <h2
+                    id="project-outcome-heading"
+                    className="section-heading mt-4 text-black transition-colors duration-200 group-hover:text-primary dark:text-white dark:group-hover:text-primary"
+                  >
+                    {project.outcome.headline}{" "}{project.outcome.headlineAccent}
                   </h2>
                   <p className="mt-4 text-sm leading-7 text-muted-foreground min-[560px]:text-base lg:text-[15px]">
                     {project.outcome.summary}
@@ -163,9 +160,8 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   Approach / Workflow
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 section-heading">
-                  How the project moves{" "}
-                  <span className="text-primary">from input to outcome</span>
+                <h2 className="mt-4 w-full min-w-0 section-heading text-primary">
+                  How the project moves from input to outcome
                 </h2>
               </div>
             </FadeIn>
@@ -219,9 +215,8 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   Tools & Technologies
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 section-heading">
-                  Technologies used to{" "}
-                  <span className="text-primary">build the project</span>
+                <h2 className="mt-4 w-full min-w-0 section-heading text-primary">
+                  Technologies used to build the project
                 </h2>
               </div>
             </FadeIn>
@@ -254,9 +249,8 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   Key Work
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 max-w-5xl section-heading">
-                  What went into{" "}
-                  <span className="text-primary">building the project</span>
+                <h2 className="mt-4 w-full min-w-0 max-w-5xl section-heading text-primary">
+                  What went into building the project
                 </h2>
               </div>
             </FadeIn>
@@ -300,9 +294,8 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   Project Preview
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 max-w-5xl section-heading">
-                  A closer look{" "}
-                  <span className="text-primary">at {project.previewCaption}</span>
+                <h2 className="mt-4 w-full min-w-0 max-w-5xl section-heading text-primary">
+                  A closer look at {project.previewCaption}
                 </h2>
               </div>
             </FadeIn>
@@ -340,11 +333,8 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
                   Project Links
                 </p>
-                <h2 className="mt-4 w-full min-w-0 section-heading text-foreground">
-                  Explore the{" "}
-                  <span className="text-primary">
-                    {projectLinksHeadingAccent}
-                  </span>
+                <h2 className="mt-4 w-full min-w-0 section-heading text-primary">
+                  {project.projectLinksDescription ?? "Explore the project resources"}
                 </h2>
               </div>
             </FadeIn>
@@ -442,10 +432,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         {/* Project CTA */}
         <ContactCard
           id="project-cta"
-          label="HAVE A PROJECT?"
-          heading={inquiryService ? "Discuss" : "Let's build"}
-          highlight={inquiryService?.projectInquirySubject ?? "something useful"}
-          description="Have a problem, dataset, or application idea? Let's discuss the right approach."
+          heading={`Discuss ${inquiryService?.projectInquirySubject ?? project.inquirySubject ?? "your project"}`}
           ctaLocation="project_page"
           href={contactHref}
         />

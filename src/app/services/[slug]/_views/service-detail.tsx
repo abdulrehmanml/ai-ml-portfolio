@@ -153,8 +153,8 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                   What I Can Do
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 text-left section-heading">
-                  What I can <span className="text-primary">help with</span>
+                <h2 className="mt-4 w-full min-w-0 text-left section-heading text-primary">
+                  What I can help with
                 </h2>
               </div>
             </FadeIn>
@@ -199,8 +199,8 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                   <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
                     How I Work
                   </p>
-                  <h2 className="section-heading mt-4">
-                    How the <span className="text-primary">project works</span>
+                  <h2 className="section-heading mt-4 text-primary">
+                    How the project works
                   </h2>
                 </FadeIn>
                 <StaggerContainer className="grid w-fit min-w-0 max-w-full">
@@ -238,9 +238,8 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                   Tools & Technologies
                 </p>
                         
-                <h2 className="mt-4 w-full min-w-0 section-heading">
-                  Technologies used{" "}
-                  <span className="text-primary">across the workflow</span>
+                <h2 className="mt-4 w-full min-w-0 section-heading text-primary">
+                  Technologies used across the workflow
                 </h2>
               </div>
             </FadeIn>
@@ -274,9 +273,8 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                   Relevant Work
                 </p>
 
-                <h2 className="mt-4 w-full min-w-0 text-left section-heading">
-                  Related projects{" "}
-                  <span className="text-primary">from my portfolio</span>
+                <h2 className="mt-4 w-full min-w-0 text-left section-heading text-primary">
+                  Related projects from my portfolio
                 </h2>
               </div>
             </FadeIn>
@@ -318,10 +316,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
         {/* CTA */}
         <ContactCard
           id="service-cta"
-          label="Start a Project"
-          heading="Need help with"
-          highlight={`${service.title}?`}
-          description="Share the problem, requirements, or project details and we can discuss the right approach."
+          heading={`Need ${service.inquirySubject}?`}
           href={contactHref}
           ctaLocation="service_page"
         />

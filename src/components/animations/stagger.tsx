@@ -1,46 +1,27 @@
 "use client"
 
-import { motion } from "motion/react"
-import { motionDistance, motionDuration, motionEase, motionStagger, motionViewport, } from "@/lib/motion"
+import { motionDistance, motionDuration, motionStagger } from "@/lib/motion"
+import { useEntrance } from "./use-entrance"
 
 type StaggerProps = {
   children: React.ReactNode
   className?: string
 }
 
-const containerVariants = {
-  visible: {
-    transition: {
-      staggerChildren: motionStagger.normal,
-    },
-  },
-}
-
-const itemVariants = {
-  visible: {
-    opacity: [0, 1],
-    y: [motionDistance.enter, 0],
-    transition: {
-      duration: motionDuration.enter,
-      ease: motionEase,
-    },
-  },
-}
-
 export function StaggerContainer({
   children,
   className,
 }: StaggerProps) {
+  const ref = useEntrance<HTMLDivElement>({
+    distance: motionDistance.enter,
+    duration: motionDuration.enter,
+    stagger: motionStagger.normal,
+  })
+
   return (
-    <motion.div
-      className={className}
-      variants={containerVariants}
-      initial={false}
-      whileInView="visible"
-      viewport={motionViewport}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -49,12 +30,8 @@ export function StaggerItem({
   className,
 }: StaggerProps) {
   return (
-    <motion.div
-      data-reduced-motion="visible"
-      className={className}
-      variants={itemVariants}
-    >
+    <div data-stagger-item="" data-reduced-motion="visible" className={className}>
       {children}
-    </motion.div>
+    </div>
   )
 }

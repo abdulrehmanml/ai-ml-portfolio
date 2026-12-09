@@ -1,7 +1,6 @@
 "use client"
 
-import { motion } from "motion/react"
-import { motionEase } from "@/lib/motion"
+import { useEntrance } from "./use-entrance"
 
 type FadeInProps = {
   children: React.ReactNode
@@ -9,19 +8,11 @@ type FadeInProps = {
 }
 
 export function FadeIn({ children, className }: FadeInProps) {
+  const ref = useEntrance<HTMLDivElement>()
+
   return (
-    <motion.div
-      data-reduced-motion="visible"
-      className={className}
-      initial={false}
-      whileInView={{ opacity: [0, 1] }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: 0.6,
-        ease: motionEase,
-      }}
-    >
+    <div ref={ref} data-reduced-motion="visible" className={className}>
       {children}
-    </motion.div>
+    </div>
   )
 }

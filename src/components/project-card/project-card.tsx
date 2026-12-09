@@ -6,10 +6,9 @@ import { ArrowRight, FolderCode } from "lucide-react"
 import { motion } from "motion/react"
 
 import { Card } from "@/components/ui/card"
-import { motionDistance, motionDuration, motionEase } from "@/lib/motion"
+import { motionDistance, motionDuration } from "@/lib/motion"
+import { useEntrance } from "@/components/animations/use-entrance"
 import type { Project } from "@/types"
-
-const MotionLink = motion.create(Link)
 
 type ProjectCardProps = {
   project: Project
@@ -24,16 +23,18 @@ export function ProjectCard({
   compact = false,
   showImage = true,
 }: ProjectCardProps) {
+  const ref = useEntrance<HTMLAnchorElement>({
+    distance: motionDistance.enter,
+    duration: motionDuration.enter,
+  })
+
   return (
-    <MotionLink
+    <Link
+      ref={ref}
       href={project.href}
       aria-label={`View Case Study: ${project.title}`}
       className="mx-auto block w-full max-w-sm"
       data-reduced-motion="visible"
-      initial={false}
-      whileInView={{ opacity: [0, 1], y: [motionDistance.enter, 0] }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: motionDuration.enter, ease: motionEase }}
     >
       <motion.div
         whileHover={{ y: -4, scale: 1.01 }}
@@ -85,7 +86,10 @@ export function ProjectCard({
             </p>
 
             <div className="mt-3">
-              <h3 className="text-lg font-semibold tracking-tight transition-colors duration-200 group-hover:text-primary">
+              <h3
+                data-heading-color=""
+                className="text-lg font-semibold tracking-tight text-black transition-colors duration-200 group-hover:text-primary dark:text-white dark:group-hover:text-primary"
+              >
                 {project.title}
               </h3>
             </div>
@@ -118,6 +122,6 @@ export function ProjectCard({
           </div>
         </Card>
       </motion.div>
-    </MotionLink>
+    </Link>
   )
 }

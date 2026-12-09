@@ -7,11 +7,10 @@ type CaseStudySectionProps = {
   id: string
   label: string
   heading: string
-  accent: string
   entries: { label: string; title: string; body: string }[]
 }
 
-export function CaseStudySection({ id, label, heading, accent, entries }: CaseStudySectionProps) {
+export function CaseStudySection({ id, label, heading, entries }: CaseStudySectionProps) {
   const headingId = `${id}-heading`
 
   return (
@@ -21,8 +20,8 @@ export function CaseStudySection({ id, label, heading, accent, entries }: CaseSt
           <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary min-[560px]:text-sm min-[560px]:tracking-[0.16em]">
             {label}
           </p>
-          <h2 id={headingId} className="section-heading mt-4">
-            {heading} <span className="text-primary">{accent}</span>
+          <h2 id={headingId} className="section-heading mt-4 text-primary">
+            {heading}
           </h2>
         </FadeIn>
 

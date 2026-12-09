@@ -201,6 +201,7 @@ export const projects: Project[] = [
 
   {
     slug: "aws-secure-web-hosting-infrastructure",
+    inquirySubject: "a cloud hosting project",
     title: "AWS Secure Web Hosting Infrastructure",
     searchDescription:
       "See how an Nginx site on Amazon EC2 accesses private S3 storage through an IAM role. Explore the architecture diagram and setup documentation.",

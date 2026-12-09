@@ -11,6 +11,7 @@ export type Service = {
   number: string
   specialty: "Machine Learning Solutions" | "Generative AI Solutions"
   title: string
+  inquirySubject: string
   icon: LucideIcon
   shortDescription: string
   detailCardDescription: string
@@ -34,6 +35,7 @@ export const services: Service[] = [
     number: "01",
     specialty: "Machine Learning Solutions",
     title: "Predictive Models & Classification",
+    inquirySubject: "a predictive model",
     icon: BrainCircuit,
     detailCardDescription:
       "If your records show how past cases turned out, a model can use those examples to estimate a value or assign a category to a new case.",
@@ -66,6 +68,7 @@ export const services: Service[] = [
     number: "02",
     specialty: "Machine Learning Solutions",
     title: "Data Preparation & Analysis",
+    inquirySubject: "help with your data",
     icon: BarChart3,
     detailCardDescription:
       "When two reports disagree, I trace the figures back to the underlying records and check for duplicates, missing entries, and inconsistent categories.",
@@ -105,6 +108,7 @@ export const services: Service[] = [
     number: "03",
     specialty: "Generative AI Solutions",
     title: "Document Assistants & RAG",
+    inquirySubject: "a document assistant",
     icon: Sparkles,
     detailCardDescription:
       "When an answer is buried in a manual, a reader can ask a question in everyday language. The assistant finds the relevant passage and explains it.",
@@ -137,6 +141,7 @@ export const services: Service[] = [
     number: "04",
     specialty: "Generative AI Solutions",
     title: "LLM Integration & AI Applications",
+    inquirySubject: "AI in your application",
     icon: AppWindow,
     detailCardDescription:
       "If you regularly turn meeting notes into summaries or action items, I can build that step into an application with a consistent output format.",

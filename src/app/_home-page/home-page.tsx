@@ -14,7 +14,7 @@ export default function HomePage() {
     <>
       <Navbar />
 
-      <main>
+      <main className="highlight-headings">
         <Hero />
         <SectionDivider />
         <AboutPreview />

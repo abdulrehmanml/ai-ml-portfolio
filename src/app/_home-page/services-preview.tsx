@@ -51,7 +51,10 @@ export function ServicesPreview() {
                           <Icon className="size-5" aria-hidden="true" />
                         </span>
                         <div className="min-w-0 wrap-anywhere">
-                          <h3 className="text-base font-semibold tracking-tight text-foreground transition-colors duration-200 min-[390px]:text-[17px] min-[560px]:text-lg group-hover:text-primary">
+                          <h3
+                            data-heading-color=""
+                            className="text-base font-semibold tracking-tight text-foreground transition-colors duration-200 min-[390px]:text-[17px] min-[560px]:text-lg group-hover:text-primary"
+                          >
                             {title}
                           </h3>
                           <p className="mt-1.5 w-full min-w-0 text-left text-sm leading-6 text-muted-foreground transition-colors duration-200 min-[560px]:text-[15px] group-hover:text-muted-foreground">
